@@ -1,0 +1,132 @@
+{
+  "events": [
+    {
+      "call": {
+        "caller": "",
+        "hook": "context"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "command": "Set-Content -Path made.txt -Value MADE"
+        },
+        "call_id": "CALL-1",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "command",
+        "served": "",
+        "served_args": {
+          "cwd": "<session>",
+          "line": "Set-Content -Path made.txt -Value MADE"
+        },
+        "served_tool": "run",
+        "spawn": "",
+        "tool": "Bash"
+      }
+    },
+    {
+      "call": {
+        "call_id": "CALL-1",
+        "caller": "",
+        "hook": "after_tool",
+        "tool": "Bash"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "command": "*** Begin Patch\n*** Add File: made.txt\n+MADE\n*** End Patch\n",
+          "folder": "",
+          "original": "*** Begin Patch\n*** Add File: made.txt\n+MADE\n*** End Patch\n"
+        },
+        "call_id": "CALL-2",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "command",
+        "served": "",
+        "served_args": {
+          "path": "made.txt",
+          "text": "MADE\n"
+        },
+        "served_tool": "create_file",
+        "spawn": "",
+        "tool": "apply_patch"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "command": "Get-Content secret.txt"
+        },
+        "call_id": "CALL-3",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "command",
+        "served": "",
+        "served_args": {
+          "cwd": "<session>",
+          "line": "Get-Content secret.txt"
+        },
+        "served_tool": "run",
+        "spawn": "",
+        "tool": "Bash"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "text": "PING-31"
+        },
+        "call_id": "CALL-4",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "mock",
+        "rewrite_key": "",
+        "served": "symbols_lookup",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "mcp_tool"
+      }
+    }
+  ],
+  "failure": "",
+  "learned": {},
+  "logged": [],
+  "state": {
+    "calls": {
+      "call-1": {
+        "dir": "/replay"
+      }
+    },
+    "dir": "/replay",
+    "hook_command": "\\replay\\bvn_hook.cmd",
+    "hooks": "pending",
+    "kept": {},
+    "mcp": {},
+    "mode": "server",
+    "server": "",
+    "threads": {
+      "THREAD-1": "call-1"
+    },
+    "turns": {},
+    "waiting": {
+      "call-1": {
+        "method": "thread/start",
+        "params": {
+          "approvalPolicy": "untrusted",
+          "cwd": "/replay",
+          "ephemeral": true,
+          "sandbox": "read-only"
+        },
+        "tag": "thread:call-1"
+      }
+    },
+    "working": "/replay"
+  },
+  "then": null
+}

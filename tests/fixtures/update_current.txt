@@ -1,0 +1,21 @@
+recorded: 2026-11-19, by hand on the recording machine, from PowerShell on the Windows PATH (System32 tar first), stdin closed (< NUL).
+how: `codex update` was run once on a CLI that was already current (it had just been updated by the same command), then `codex --version` was read for version.txt.
+command: codex update
+exit_code: 0
+seconds: 2
+asked_anything: no
+raised_rights: no
+program_time_changed: False
+version: codex-cli 0.170.0
+--- output
+
+Updating Codex via `powershell -ExecutionPolicy Bypass -c '$env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex'`...
+==> Updating Codex CLI
+==> Detected platform: Windows (x64)
+==> Resolved version: 0.170.0
+==> C:\Users\<user>\AppData\Local\Programs\OpenAI\Codex\bin is already on PATH.
+==> Current PowerShell session: codex
+==> Future PowerShell windows: open a new PowerShell window and run: codex
+Codex CLI 0.170.0 installed successfully.
+
+🎉 Update ran successfully! Please restart Codex.

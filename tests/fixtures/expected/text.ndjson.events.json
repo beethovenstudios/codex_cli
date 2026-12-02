@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "model": "",
+      "name": "init",
+      "own": [],
+      "served": [],
+      "servers": []
+    },
+    {
+      "name": "reply",
+      "text": "ready"
+    },
+    {
+      "cached": 2536,
+      "input": 2706,
+      "name": "usage",
+      "output": 124
+    },
+    {
+      "name": "turn_end"
+    }
+  ],
+  "failure": "",
+  "logged": [],
+  "state": {
+    "calls": {},
+    "dir": "/replay",
+    "hook_command": "\\replay\\bvn_hook.cmd",
+    "hooks": "pending",
+    "kept": {},
+    "mcp": {},
+    "mode": "text",
+    "server": "",
+    "threads": {},
+    "turns": {},
+    "waiting": {},
+    "working": "/replay"
+  }
+}

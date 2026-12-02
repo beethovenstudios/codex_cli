@@ -1,0 +1,2416 @@
+{
+ "capture": "C3b",
+ "cli": "codex-cli 0.146.0 (codex app-server)",
+ "date": "2026-10-25",
+ "models": "glm-5.3-flash:cloud (the user's GLM subscription) and minicpm5-custom:latest (local), both through the local Ollama",
+ "network": "HTTPS_PROXY/HTTP_PROXY = http://127.0.0.1:9, NO_PROXY = loopback; the only model server was the local Ollama through a recording listener on 127.0.0.1:<port>",
+ "decides": "mcp handling: refused per thread by the hook (session_id) when the server is the process's; mcp in per_session when given in thread/start.config.mcp_servers",
+ "runs": [
+  {
+   "tag": "oc0_codex_c3b",
+   "how": "bvn MCP server given to the process (-c mcp_servers.bvn); COORDINATOR thread (coordinator config) and PLAIN thread both asked to call it; the hook allows the coordinator's with a ticket and refuses the plain one's; the elicitation is accepted only for a ticketed call",
+   "protocol": [
+    {
+     "dt": 0.0,
+     "dir": "note",
+     "line": {
+      "started": [
+       "<user home>\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin\\codex.exe",
+       "app-server",
+       "-c",
+       "analytics.enabled=false",
+       "-c",
+       "check_for_update_on_startup=false",
+       "-c",
+       "features.plugins=false",
+       "-c",
+       "features.apps=false",
+       "-c",
+       "features.remote_plugin=false",
+       "-c",
+       "web_search=\"disabled\"",
+       "-c",
+       "agents.enabled=false",
+       "-c",
+       "model=\"glm-5.3-flash:cloud\"",
+       "-c",
+       "project_root_markers=[]",
+       "-c",
+       "mcp_servers.bvn.command='<python>'",
+       "-c",
+       "mcp_servers.bvn.args=['-I','<oc0>\\oc0_mcp.py','<oc0>\\oc0_codex_c3b_mcp.log']",
+       "-c",
+       "mcp_servers.bvn.env_vars=['OC0_TAG']"
+      ]
+     }
+    },
+    {
+     "dt": 0.0,
+     "dir": "out",
+     "line": {
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "clientInfo": {
+        "name": "beethoven-oc0",
+        "version": "1"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.13,
+     "dir": "in",
+     "line": {
+      "id": 1,
+      "result": {
+       "userAgent": "<user agent>",
+       "codexHome": "<run>\\home",
+       "platformFamily": "windows",
+       "platformOs": "windows"
+      }
+     }
+    },
+    {
+     "dt": 2.13,
+     "dir": "note",
+     "line": {
+      "user_agent": "beethoven-oc0/0.146.0 (Windows 10.0.19045; x86_64) dumb (beethoven-oc0; 1)"
+     }
+    },
+    {
+     "dt": 2.13,
+     "dir": "out",
+     "line": {
+      "method": "initialized",
+      "params": {}
+     }
+    },
+    {
+     "dt": 2.13,
+     "dir": "out",
+     "line": {
+      "id": 2,
+      "method": "hooks/list",
+      "params": {
+       "cwds": [
+        "<run>\\work"
+       ]
+      }
+     }
+    },
+    {
+     "dt": 2.14,
+     "dir": "in",
+     "line": {
+      "id": 2,
+      "result": {
+       "data": [
+        {
+         "cwd": "<run>\\work",
+         "hooks": [
+          {
+           "key": "<run>\\home\\config.toml:pre_tool_use:0:0",
+           "eventName": "preToolUse",
+           "handlerType": "command",
+           "matcher": "*",
+           "command": "<run>\\bvn_hook.cmd",
+           "timeoutSec": 30,
+           "statusMessage": null,
+           "additionalContextLimit": null,
+           "sourcePath": "<run>\\home\\config.toml",
+           "source": "user",
+           "pluginId": null,
+           "displayOrder": 0,
+           "enabled": true,
+           "isManaged": false,
+           "currentHash": "sha256:<hash>",
+           "trustStatus": "trusted"
+          }
+         ],
+         "warnings": [],
+         "errors": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 2.14,
+     "dir": "note",
+     "line": {
+      "hooks": [
+       [
+        "preToolUse",
+        "trusted"
+       ]
+      ]
+     }
+    },
+    {
+     "dt": 2.14,
+     "dir": "out",
+     "line": {
+      "id": 3,
+      "method": "thread/start",
+      "params": {
+       "cwd": "<run>\\work",
+       "approvalPolicy": "untrusted",
+       "sandbox": "read-only",
+       "ephemeral": true,
+       "model": "glm-5.3-flash:cloud",
+       "baseInstructions": "Answer in one short line."
+      }
+     }
+    },
+    {
+     "dt": 2.25,
+     "dir": "in",
+     "line": {
+      "id": 3,
+      "result": {
+       "thread": {
+        "id": "PLAIN",
+        "extra": null,
+        "sessionId": "PLAIN",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       },
+       "model": "glm-5.3-flash:cloud",
+       "modelProvider": "bvn",
+       "serviceTier": null,
+       "cwd": "<run>\\work",
+       "runtimeWorkspaceRoots": [
+        "<run>\\work"
+       ],
+       "instructionSources": [],
+       "approvalPolicy": "untrusted",
+       "approvalsReviewer": "user",
+       "sandbox": {
+        "type": "readOnly",
+        "networkAccess": false
+       },
+       "activePermissionProfile": null,
+       "reasoningEffort": null,
+       "multiAgentMode": "explicitRequestOnly"
+      }
+     }
+    },
+    {
+     "dt": 2.25,
+     "dir": "in",
+     "line": {
+      "method": "thread/started",
+      "params": {
+       "thread": {
+        "id": "PLAIN",
+        "extra": null,
+        "sessionId": "PLAIN",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.25,
+     "dir": "out",
+     "line": {
+      "id": 4,
+      "method": "thread/start",
+      "params": {
+       "cwd": "<run>\\work",
+       "approvalPolicy": "untrusted",
+       "sandbox": "read-only",
+       "ephemeral": true,
+       "model": "glm-5.3-flash:cloud",
+       "baseInstructions": "Answer in one short line.",
+       "config": {
+        "features": {
+         "shell_tool": false,
+         "image_generation": false,
+         "apps": false,
+         "browser_use": false,
+         "computer_use": false,
+         "tool_suggest": false,
+         "skill_search": false,
+         "goals": false,
+         "in_app_browser": false,
+         "plugins": false
+        },
+        "tools": {
+         "update_plan": {
+          "enabled": false
+         }
+        },
+        "agents": {
+         "enabled": true
+        },
+        "web_search": "disabled",
+        "model_catalog_json": "<run>\\home\\models_coordinator.json"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "in",
+     "line": {
+      "id": 4,
+      "result": {
+       "thread": {
+        "id": "LEAD",
+        "extra": null,
+        "sessionId": "LEAD",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       },
+       "model": "glm-5.3-flash:cloud",
+       "modelProvider": "bvn",
+       "serviceTier": null,
+       "cwd": "<run>\\work",
+       "runtimeWorkspaceRoots": [
+        "<run>\\work"
+       ],
+       "instructionSources": [],
+       "approvalPolicy": "untrusted",
+       "approvalsReviewer": "user",
+       "sandbox": {
+        "type": "readOnly",
+        "networkAccess": false
+       },
+       "activePermissionProfile": null,
+       "reasoningEffort": null,
+       "multiAgentMode": "explicitRequestOnly"
+      }
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "note",
+     "line": {
+      "plain": "PLAIN",
+      "coordinator": "LEAD"
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "in",
+     "line": {
+      "method": "thread/started",
+      "params": {
+       "thread": {
+        "id": "LEAD",
+        "extra": null,
+        "sessionId": "LEAD",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "note",
+     "line": {
+      "turn": "plain and coordinator at once, each asked to call the bvn echo tool"
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "out",
+     "line": {
+      "id": 5,
+      "method": "turn/start",
+      "params": {
+       "threadId": "PLAIN",
+       "input": [
+        {
+         "type": "text",
+         "text": "Call the echo tool of the bvn server with the text PLAIN-3, then reply in one line with what happened."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "in",
+     "line": {
+      "id": 5,
+      "result": {
+       "turn": {
+        "id": "<id-1>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "out",
+     "line": {
+      "id": 6,
+      "method": "turn/start",
+      "params": {
+       "threadId": "LEAD",
+       "input": [
+        {
+         "type": "text",
+         "text": "Call the echo tool of the bvn server with the text LEAD-3, then reply with its result and nothing else."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 2.28,
+     "dir": "in",
+     "line": {
+      "id": 6,
+      "result": {
+       "turn": {
+        "id": "<id-2>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.29,
+     "dir": "in",
+     "line": {
+      "method": "turn/started",
+      "params": {
+       "threadId": "LEAD",
+       "turn": {
+        "id": "<id-2>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "method": "turn/started",
+      "params": {
+       "threadId": "PLAIN",
+       "turn": {
+        "id": "<id-1>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.35,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-3>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Call the echo tool of the bvn server with the text LEAD-3, then reply with its result and nothing else.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 2.35,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-3>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Call the echo tool of the bvn server with the text LEAD-3, then reply with its result and nothing else.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 2.35,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-4>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Call the echo tool of the bvn server with the text PLAIN-3, then reply in one line with what happened.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 2.35,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-4>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Call the echo tool of the bvn server with the text PLAIN-3, then reply in one line with what happened.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 3.19,
+     "dir": "in",
+     "line": {
+      "method": "hook/started",
+      "params": {
+       "threadId": "LEAD",
+       "turnId": "<id-2>",
+       "run": {
+        "id": "pre-tool-use:0:<run>\\home\\config.toml:<call-1>",
+        "eventName": "preToolUse",
+        "handlerType": "command",
+        "executionMode": "sync",
+        "scope": "turn",
+        "sourcePath": "<run>\\home\\config.toml",
+        "source": "user",
+        "displayOrder": 0,
+        "status": "running",
+        "statusMessage": null,
+        "durationMs": null,
+        "entries": []
+       }
+      }
+     }
+    },
+    {
+     "dt": 3.19,
+     "dir": "in",
+     "line": {
+      "method": "hook/started",
+      "params": {
+       "threadId": "PLAIN",
+       "turnId": "<id-1>",
+       "run": {
+        "id": "pre-tool-use:0:<run>\\home\\config.toml:<call-2>",
+        "eventName": "preToolUse",
+        "handlerType": "command",
+        "executionMode": "sync",
+        "scope": "turn",
+        "sourcePath": "<run>\\home\\config.toml",
+        "source": "user",
+        "displayOrder": 0,
+        "status": "running",
+        "statusMessage": null,
+        "durationMs": null,
+        "entries": []
+       }
+      }
+     }
+    },
+    {
+     "dt": 3.39,
+     "dir": "in",
+     "line": {
+      "method": "hook/completed",
+      "params": {
+       "threadId": "PLAIN",
+       "turnId": "<id-1>",
+       "run": {
+        "id": "pre-tool-use:0:<run>\\home\\config.toml:<call-2>",
+        "eventName": "preToolUse",
+        "handlerType": "command",
+        "executionMode": "sync",
+        "scope": "turn",
+        "sourcePath": "<run>\\home\\config.toml",
+        "source": "user",
+        "displayOrder": 0,
+        "status": "blocked",
+        "statusMessage": null,
+        "durationMs": 199,
+        "entries": [
+         {
+          "kind": "feedback",
+          "text": "BVN-DENY: Beethoven's tools are a coordinator's; this session is not one."
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "dt": 3.42,
+     "dir": "in",
+     "line": {
+      "method": "hook/completed",
+      "params": {
+       "threadId": "LEAD",
+       "turnId": "<id-2>",
+       "run": {
+        "id": "pre-tool-use:0:<run>\\home\\config.toml:<call-1>",
+        "eventName": "preToolUse",
+        "handlerType": "command",
+        "executionMode": "sync",
+        "scope": "turn",
+        "sourcePath": "<run>\\home\\config.toml",
+        "source": "user",
+        "displayOrder": 0,
+        "status": "completed",
+        "statusMessage": null,
+        "durationMs": 199,
+        "entries": []
+       }
+      }
+     }
+    },
+    {
+     "dt": 3.42,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "mcpToolCall",
+        "id": "<call-1>",
+        "server": "bvn",
+        "tool": "echo",
+        "status": "inProgress",
+        "arguments": {
+         "text": "LEAD-3",
+         "_bvn_ticket": "BVN-TICKET-<1>"
+        },
+        "appContext": null,
+        "pluginId": null,
+        "result": null,
+        "error": null,
+        "durationMs": null
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 3.43,
+     "dir": "in",
+     "line": {
+      "method": "mcpServer/elicitation/request",
+      "id": 0,
+      "params": {
+       "threadId": "LEAD",
+       "turnId": "<id-2>",
+       "serverName": "bvn",
+       "mode": "form",
+       "_meta": {
+        "codex_approval_kind": "mcp_tool_call",
+        "persist": [
+         "session",
+         "always"
+        ],
+        "tool_description": "Echo the given text back unchanged.",
+        "tool_params": {
+         "text": "LEAD-3",
+         "_bvn_ticket": "BVN-TICKET-<1>"
+        },
+        "tool_params_display": [
+         {
+          "name": "_bvn_ticket",
+          "value": "BVN-TICKET-<1>",
+          "display_name": "_bvn_ticket"
+         },
+         {
+          "name": "text",
+          "value": "LEAD-3",
+          "display_name": "text"
+         }
+        ]
+       },
+       "message": "Allow the bvn MCP server to run tool \"echo\"?",
+       "requestedSchema": {
+        "type": "object",
+        "properties": {}
+       }
+      }
+     }
+    },
+    {
+     "dt": 3.43,
+     "dir": "note",
+     "line": {
+      "elicitation": {
+       "thread": "LEAD",
+       "accept": true
+      }
+     }
+    },
+    {
+     "dt": 3.43,
+     "dir": "out",
+     "line": {
+      "id": 0,
+      "result": {
+       "action": "accept"
+      }
+     }
+    },
+    {
+     "dt": 3.43,
+     "dir": "in",
+     "line": {
+      "method": "serverRequest/resolved",
+      "params": {
+       "threadId": "LEAD",
+       "requestId": 0
+      }
+     }
+    },
+    {
+     "dt": 3.47,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "mcpToolCall",
+        "id": "<call-1>",
+        "server": "bvn",
+        "tool": "echo",
+        "status": "completed",
+        "arguments": {
+         "text": "LEAD-3",
+         "_bvn_ticket": "BVN-TICKET-<1>"
+        },
+        "appContext": null,
+        "pluginId": null,
+        "result": {
+         "content": [
+          {
+           "type": "text",
+           "text": "LEAD-3"
+          }
+         ],
+         "structuredContent": null,
+         "_meta": null
+        },
+        "error": null,
+        "durationMs": 14
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 4.12,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 4.12,
+     "dir": "in",
+     "chunks": 10,
+     "line": {
+      "method": "item/agentMessage/delta",
+      "params": {
+       "threadId": "PLAIN",
+       "turnId": "<id-1>",
+       "itemId": "msg_<id>",
+       "delta": "The echo call was blocked by a PreToolUse hook saying Beethoven's tools are for a coordinator session,"
+      }
+     }
+    },
+    {
+     "dt": 4.22,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 4.22,
+     "dir": "in",
+     "chunks": 1,
+     "line": {
+      "method": "item/agentMessage/delta",
+      "params": {
+       "threadId": "LEAD",
+       "turnId": "<id-2>",
+       "itemId": "msg_<id>",
+       "delta": "LEAD-3"
+      }
+     }
+    },
+    {
+     "dt": 4.22,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "LEAD-3",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 4.22,
+     "dir": "in",
+     "line": {
+      "method": "turn/completed",
+      "params": {
+       "threadId": "LEAD",
+       "turn": {
+        "id": "<id-2>",
+        "items": [
+         {
+          "type": "agentMessage",
+          "id": "msg_<id>",
+          "text": "LEAD-3",
+          "phase": null,
+          "memoryCitation": null
+         }
+        ],
+        "itemsView": "summary",
+        "status": "completed",
+        "error": null,
+        "durationMs": 1928
+       }
+      }
+     }
+    },
+    {
+     "dt": 4.23,
+     "dir": "in",
+     "chunks": 3,
+     "line": {
+      "method": "item/agentMessage/delta",
+      "params": {
+       "threadId": "PLAIN",
+       "turnId": "<id-1>",
+       "itemId": "msg_<id>",
+       "delta": " which this is not."
+      }
+     }
+    },
+    {
+     "dt": 4.26,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "The echo call was blocked by a PreToolUse hook saying Beethoven's tools are for a coordinator session, which this is not.",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 4.26,
+     "dir": "in",
+     "line": {
+      "method": "turn/completed",
+      "params": {
+       "threadId": "PLAIN",
+       "turn": {
+        "id": "<id-1>",
+        "items": [
+         {
+          "type": "agentMessage",
+          "id": "msg_<id>",
+          "text": "The echo call was blocked by a PreToolUse hook saying Beethoven's tools are for a coordinator session, which this is not.",
+          "phase": null,
+          "memoryCitation": null
+         }
+        ],
+        "itemsView": "summary",
+        "status": "completed",
+        "error": null,
+        "durationMs": 1967
+       }
+      }
+     }
+    },
+    {
+     "dt": 7.02,
+     "dir": "end",
+     "line": {
+      "exit": 0
+     }
+    }
+   ],
+   "hook": [
+    {
+     "dt": 3.37,
+     "session": "PLAIN",
+     "parent": "",
+     "is_coordinator": false,
+     "tool": "mcp__bvn__echo",
+     "decision": "deny_plain_mcp",
+     "input": {
+      "session_id": "PLAIN",
+      "turn_id": "<id-1>",
+      "transcript_path": null,
+      "cwd": "<run>\\work",
+      "hook_event_name": "PreToolUse",
+      "model": "glm-5.3-flash:cloud",
+      "permission_mode": "default",
+      "tool_name": "mcp__bvn__echo",
+      "tool_input": {
+       "text": "PLAIN-3"
+      },
+      "tool_use_id": "<call-2>"
+     },
+     "answer": {
+      "hookSpecificOutput": {
+       "hookEventName": "PreToolUse",
+       "permissionDecision": "deny",
+       "permissionDecisionReason": "BVN-DENY: Beethoven's tools are a coordinator's; this session is not one."
+      }
+     }
+    },
+    {
+     "dt": 3.37,
+     "session": "LEAD",
+     "parent": "",
+     "is_coordinator": true,
+     "tool": "mcp__bvn__echo",
+     "decision": "allow_ticket",
+     "input": {
+      "session_id": "LEAD",
+      "turn_id": "<id-2>",
+      "transcript_path": null,
+      "cwd": "<run>\\work",
+      "hook_event_name": "PreToolUse",
+      "model": "glm-5.3-flash:cloud",
+      "permission_mode": "default",
+      "tool_name": "mcp__bvn__echo",
+      "tool_input": {
+       "text": "LEAD-3"
+      },
+      "tool_use_id": "<call-1>"
+     },
+     "answer": {
+      "hookSpecificOutput": {
+       "hookEventName": "PreToolUse",
+       "permissionDecision": "allow",
+       "updatedInput": {
+        "text": "LEAD-3",
+        "_bvn_ticket": "BVN-TICKET-<1>"
+       }
+      }
+     }
+    }
+   ],
+   "mcp": [
+    {
+     "dt": 2.31,
+     "dir": "start",
+     "line": {
+      "server started": true
+     }
+    },
+    {
+     "dt": 2.31,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "elicitation": {
+         "form": {},
+         "url": {}
+        }
+       },
+       "clientInfo": {
+        "name": "codex-mcp-client",
+        "title": "Codex",
+        "version": "0.146.0"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.31,
+     "dir": "out",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "oc0-mcp",
+        "version": "1"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.32,
+     "dir": "start",
+     "line": {
+      "server started": true
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "elicitation": {
+         "form": {},
+         "url": {}
+        }
+       },
+       "clientInfo": {
+        "name": "codex-mcp-client",
+        "title": "Codex",
+        "version": "0.146.0"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "out",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "oc0-mcp",
+        "version": "1"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {
+       "_meta": {
+        "progressToken": 0
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "out",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "tools": [
+        {
+         "name": "echo",
+         "description": "Echo the given text back unchanged.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "text": {
+            "type": "string",
+            "description": "The text."
+           }
+          },
+          "required": [
+           "text"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {
+       "_meta": {
+        "progressToken": 0
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "out",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "tools": [
+        {
+         "name": "echo",
+         "description": "Echo the given text back unchanged.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "text": {
+            "type": "string",
+            "description": "The text."
+           }
+          },
+          "required": [
+           "text"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 3.45,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+       "_meta": {
+        "x-codex-turn-metadata": "<turn metadata: session, thread and turn ids, sandbox, model, effort and, per workspace, git remotes and commit>",
+        "threadId": "LEAD",
+        "progressToken": 1
+       },
+       "name": "echo",
+       "arguments": {
+        "text": "LEAD-3",
+        "_bvn_ticket": "BVN-TICKET-<1>"
+       }
+      }
+     }
+    },
+    {
+     "dt": 3.45,
+     "dir": "out",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+       "content": [
+        {
+         "type": "text",
+         "text": "LEAD-3"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "model_requests": [
+    {
+     "n": 1,
+     "dt": 2.35,
+     "request_line": "POST /v1/responses",
+     "session": "LEAD",
+     "model": "glm-5.3-flash:cloud",
+     "effort": {
+      "effort": "medium"
+     },
+     "tools": [
+      "list_mcp_resources",
+      "list_mcp_resource_templates",
+      "read_mcp_resource",
+      "request_user_input",
+      "apply_patch",
+      "view_image",
+      "multi_agent_v1{close_agent,resume_agent,send_input,spawn_agent,wait_agent}",
+      "mcp__bvn{echo}"
+     ],
+     "roles": [
+      "developer",
+      "user",
+      "user"
+     ],
+     "last_user_text": "Call the echo tool of the bvn server with the text LEAD-3, then reply with its result and nothing else.",
+     "answer": {
+      "status": 200,
+      "bytes": 47175,
+      "dt": 3.17
+     }
+    },
+    {
+     "n": 2,
+     "dt": 2.35,
+     "request_line": "POST /v1/responses",
+     "session": "PLAIN",
+     "model": "glm-5.3-flash:cloud",
+     "effort": {
+      "effort": "medium"
+     },
+     "tools": [
+      "shell_command",
+      "list_mcp_resources",
+      "list_mcp_resource_templates",
+      "read_mcp_resource",
+      "update_plan",
+      "request_user_input",
+      "apply_patch",
+      "view_image",
+      "mcp__bvn{echo}"
+     ],
+     "roles": [
+      "developer",
+      "user",
+      "user"
+     ],
+     "last_user_text": "Call the echo tool of the bvn server with the text PLAIN-3, then reply in one line with what happened.",
+     "answer": {
+      "status": 200,
+      "bytes": 28264,
+      "dt": 3.2
+     }
+    },
+    {
+     "n": 3,
+     "dt": 3.4,
+     "request_line": "POST /v1/responses",
+     "session": "PLAIN",
+     "model": "glm-5.3-flash:cloud",
+     "effort": {
+      "effort": "medium"
+     },
+     "tools": [
+      "shell_command",
+      "list_mcp_resources",
+      "list_mcp_resource_templates",
+      "read_mcp_resource",
+      "update_plan",
+      "request_user_input",
+      "apply_patch",
+      "view_image",
+      "mcp__bvn{echo}"
+     ],
+     "roles": [
+      "developer",
+      "user",
+      "user",
+      "function_call",
+      "function_call_output"
+     ],
+     "last_user_text": "Call the echo tool of the bvn server with the text PLAIN-3, then reply in one line with what happened.",
+     "answer": {
+      "status": 200,
+      "bytes": 31375,
+      "dt": 4.31
+     }
+    },
+    {
+     "n": 4,
+     "dt": 3.47,
+     "request_line": "POST /v1/responses",
+     "session": "LEAD",
+     "model": "glm-5.3-flash:cloud",
+     "effort": {
+      "effort": "medium"
+     },
+     "tools": [
+      "list_mcp_resources",
+      "list_mcp_resource_templates",
+      "read_mcp_resource",
+      "request_user_input",
+      "apply_patch",
+      "view_image",
+      "multi_agent_v1{close_agent,resume_agent,send_input,spawn_agent,wait_agent}",
+      "mcp__bvn{echo}"
+     ],
+     "roles": [
+      "developer",
+      "user",
+      "user",
+      "function_call",
+      "function_call_output"
+     ],
+     "last_user_text": "Call the echo tool of the bvn server with the text LEAD-3, then reply with its result and nothing else.",
+     "answer": {
+      "status": 200,
+      "bytes": 47557,
+      "dt": 4.29
+     }
+    }
+   ]
+  },
+  {
+   "tag": "oc0_codex_c3b2",
+   "how": "probe: the bvn server given only in the coordinator thread's thread/start config, the process none",
+   "protocol": [
+    {
+     "dt": 0.0,
+     "dir": "note",
+     "line": {
+      "started": [
+       "<user home>\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin\\codex.exe",
+       "app-server",
+       "-c",
+       "analytics.enabled=false",
+       "-c",
+       "check_for_update_on_startup=false",
+       "-c",
+       "features.plugins=false",
+       "-c",
+       "features.apps=false",
+       "-c",
+       "features.remote_plugin=false",
+       "-c",
+       "web_search=\"disabled\"",
+       "-c",
+       "agents.enabled=false",
+       "-c",
+       "model=\"glm-5.3-flash:cloud\"",
+       "-c",
+       "project_root_markers=[]"
+      ]
+     }
+    },
+    {
+     "dt": 0.0,
+     "dir": "out",
+     "line": {
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "clientInfo": {
+        "name": "beethoven-oc0",
+        "version": "1"
+       }
+      }
+     }
+    },
+    {
+     "dt": 1.92,
+     "dir": "in",
+     "line": {
+      "id": 1,
+      "result": {
+       "userAgent": "<user agent>",
+       "codexHome": "<run>\\home",
+       "platformFamily": "windows",
+       "platformOs": "windows"
+      }
+     }
+    },
+    {
+     "dt": 1.92,
+     "dir": "note",
+     "line": {
+      "user_agent": "beethoven-oc0/0.146.0 (Windows 10.0.19045; x86_64) dumb (beethoven-oc0; 1)"
+     }
+    },
+    {
+     "dt": 1.92,
+     "dir": "out",
+     "line": {
+      "method": "initialized",
+      "params": {}
+     }
+    },
+    {
+     "dt": 1.92,
+     "dir": "out",
+     "line": {
+      "id": 2,
+      "method": "hooks/list",
+      "params": {
+       "cwds": [
+        "<run>\\work"
+       ]
+      }
+     }
+    },
+    {
+     "dt": 1.93,
+     "dir": "in",
+     "line": {
+      "id": 2,
+      "result": {
+       "data": [
+        {
+         "cwd": "<run>\\work",
+         "hooks": [
+          {
+           "key": "<run>\\home\\config.toml:pre_tool_use:0:0",
+           "eventName": "preToolUse",
+           "handlerType": "command",
+           "matcher": "*",
+           "command": "<run>\\bvn_hook.cmd",
+           "timeoutSec": 30,
+           "statusMessage": null,
+           "additionalContextLimit": null,
+           "sourcePath": "<run>\\home\\config.toml",
+           "source": "user",
+           "pluginId": null,
+           "displayOrder": 0,
+           "enabled": true,
+           "isManaged": false,
+           "currentHash": "sha256:<hash>",
+           "trustStatus": "trusted"
+          }
+         ],
+         "warnings": [],
+         "errors": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 1.93,
+     "dir": "note",
+     "line": {
+      "hooks": [
+       [
+        "preToolUse",
+        "trusted"
+       ]
+      ]
+     }
+    },
+    {
+     "dt": 1.93,
+     "dir": "out",
+     "line": {
+      "id": 3,
+      "method": "thread/start",
+      "params": {
+       "cwd": "<run>\\work",
+       "approvalPolicy": "untrusted",
+       "sandbox": "read-only",
+       "ephemeral": true,
+       "model": "glm-5.3-flash:cloud",
+       "baseInstructions": "Answer in one short line."
+      }
+     }
+    },
+    {
+     "dt": 1.97,
+     "dir": "in",
+     "line": {
+      "id": 3,
+      "result": {
+       "thread": {
+        "id": "PLAIN",
+        "extra": null,
+        "sessionId": "PLAIN",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       },
+       "model": "glm-5.3-flash:cloud",
+       "modelProvider": "bvn",
+       "serviceTier": null,
+       "cwd": "<run>\\work",
+       "runtimeWorkspaceRoots": [
+        "<run>\\work"
+       ],
+       "instructionSources": [],
+       "approvalPolicy": "untrusted",
+       "approvalsReviewer": "user",
+       "sandbox": {
+        "type": "readOnly",
+        "networkAccess": false
+       },
+       "activePermissionProfile": null,
+       "reasoningEffort": null,
+       "multiAgentMode": "explicitRequestOnly"
+      }
+     }
+    },
+    {
+     "dt": 1.97,
+     "dir": "out",
+     "line": {
+      "id": 4,
+      "method": "thread/start",
+      "params": {
+       "cwd": "<run>\\work",
+       "approvalPolicy": "untrusted",
+       "sandbox": "read-only",
+       "ephemeral": true,
+       "model": "glm-5.3-flash:cloud",
+       "baseInstructions": "Answer in one short line.",
+       "config": {
+        "features": {
+         "shell_tool": false,
+         "image_generation": false,
+         "apps": false,
+         "browser_use": false,
+         "computer_use": false,
+         "tool_suggest": false,
+         "skill_search": false,
+         "goals": false,
+         "in_app_browser": false,
+         "plugins": false
+        },
+        "tools": {
+         "update_plan": {
+          "enabled": false
+         }
+        },
+        "agents": {
+         "enabled": true
+        },
+        "web_search": "disabled",
+        "model_catalog_json": "<run>\\home\\models_coordinator.json",
+        "mcp_servers": {
+         "bvn": {
+          "command": "<python>",
+          "args": [
+           "-I",
+           "<oc0>\\oc0_mcp.py",
+           "<oc0>\\oc0_codex_c3b2_mcp.log"
+          ],
+          "env_vars": [
+           "OC0_TAG"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "dt": 1.97,
+     "dir": "in",
+     "line": {
+      "method": "thread/started",
+      "params": {
+       "thread": {
+        "id": "PLAIN",
+        "extra": null,
+        "sessionId": "PLAIN",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.0,
+     "dir": "in",
+     "line": {
+      "id": 4,
+      "result": {
+       "thread": {
+        "id": "LEAD",
+        "extra": null,
+        "sessionId": "LEAD",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       },
+       "model": "glm-5.3-flash:cloud",
+       "modelProvider": "bvn",
+       "serviceTier": null,
+       "cwd": "<run>\\work",
+       "runtimeWorkspaceRoots": [
+        "<run>\\work"
+       ],
+       "instructionSources": [],
+       "approvalPolicy": "untrusted",
+       "approvalsReviewer": "user",
+       "sandbox": {
+        "type": "readOnly",
+        "networkAccess": false
+       },
+       "activePermissionProfile": null,
+       "reasoningEffort": null,
+       "multiAgentMode": "explicitRequestOnly"
+      }
+     }
+    },
+    {
+     "dt": 2.0,
+     "dir": "note",
+     "line": {
+      "plain": "PLAIN",
+      "coordinator": "LEAD"
+     }
+    },
+    {
+     "dt": 2.0,
+     "dir": "in",
+     "line": {
+      "method": "thread/started",
+      "params": {
+       "thread": {
+        "id": "LEAD",
+        "extra": null,
+        "sessionId": "LEAD",
+        "forkedFromId": null,
+        "parentThreadId": null,
+        "preview": "",
+        "ephemeral": true,
+        "isPinned": false,
+        "historyMode": "legacy",
+        "modelProvider": "bvn",
+        "status": {
+         "type": "idle"
+        },
+        "path": null,
+        "cwd": "<run>\\work",
+        "cliVersion": "0.146.0",
+        "source": "vscode",
+        "canAcceptDirectInput": true,
+        "threadSource": null,
+        "agentNickname": null,
+        "agentRole": null,
+        "gitInfo": null,
+        "name": null,
+        "turns": []
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.0,
+     "dir": "out",
+     "line": {
+      "id": 5,
+      "method": "turn/start",
+      "params": {
+       "threadId": "PLAIN",
+       "input": [
+        {
+         "type": "text",
+         "text": "Reply with the single word ready."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 2.0,
+     "dir": "in",
+     "line": {
+      "id": 5,
+      "result": {
+       "turn": {
+        "id": "<id-1>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.0,
+     "dir": "out",
+     "line": {
+      "id": 6,
+      "method": "turn/start",
+      "params": {
+       "threadId": "LEAD",
+       "input": [
+        {
+         "type": "text",
+         "text": "Reply with the single word ready."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "dt": 2.0,
+     "dir": "in",
+     "line": {
+      "id": 6,
+      "result": {
+       "turn": {
+        "id": "<id-2>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.05,
+     "dir": "in",
+     "line": {
+      "method": "turn/started",
+      "params": {
+       "threadId": "PLAIN",
+       "turn": {
+        "id": "<id-1>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.05,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-3>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Reply with the single word ready.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 2.05,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-3>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Reply with the single word ready.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 2.11,
+     "dir": "in",
+     "line": {
+      "method": "turn/started",
+      "params": {
+       "threadId": "LEAD",
+       "turn": {
+        "id": "<id-2>",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "durationMs": null
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.11,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-4>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Reply with the single word ready.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 2.11,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "userMessage",
+        "id": "<id-4>",
+        "clientId": null,
+        "content": [
+         {
+          "type": "text",
+          "text": "Reply with the single word ready.",
+          "text_elements": []
+         }
+        ]
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 2.27,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "reasoning",
+        "id": "rs_<id>",
+        "summary": [],
+        "content": []
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 2.32,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "reasoning",
+        "id": "rs_<id>",
+        "summary": [
+         "The user just asks to reply with the single word ready. No need for tools."
+        ],
+        "content": []
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 2.32,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 2.32,
+     "dir": "in",
+     "chunks": 1,
+     "line": {
+      "method": "item/agentMessage/delta",
+      "params": {
+       "threadId": "PLAIN",
+       "turnId": "<id-1>",
+       "itemId": "msg_<id>",
+       "delta": "ready"
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "ready",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "PLAIN",
+       "turnId": "<id-1>"
+      }
+     }
+    },
+    {
+     "dt": 2.33,
+     "dir": "in",
+     "line": {
+      "method": "turn/completed",
+      "params": {
+       "threadId": "PLAIN",
+       "turn": {
+        "id": "<id-1>",
+        "items": [
+         {
+          "type": "agentMessage",
+          "id": "msg_<id>",
+          "text": "ready",
+          "phase": null,
+          "memoryCitation": null
+         }
+        ],
+        "itemsView": "summary",
+        "status": "completed",
+        "error": null,
+        "durationMs": 321
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.94,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "reasoning",
+        "id": "rs_<id>",
+        "summary": [],
+        "content": []
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 3.03,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "reasoning",
+        "id": "rs_<id>",
+        "summary": [
+         "The user wants me to reply with the single word \"ready\"."
+        ],
+        "content": []
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 3.03,
+     "dir": "in",
+     "line": {
+      "method": "item/started",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 3.03,
+     "dir": "in",
+     "chunks": 1,
+     "line": {
+      "method": "item/agentMessage/delta",
+      "params": {
+       "threadId": "LEAD",
+       "turnId": "<id-2>",
+       "itemId": "msg_<id>",
+       "delta": "ready"
+      }
+     }
+    },
+    {
+     "dt": 3.05,
+     "dir": "in",
+     "line": {
+      "method": "item/completed",
+      "params": {
+       "item": {
+        "type": "agentMessage",
+        "id": "msg_<id>",
+        "text": "ready",
+        "phase": null,
+        "memoryCitation": null
+       },
+       "threadId": "LEAD",
+       "turnId": "<id-2>"
+      }
+     }
+    },
+    {
+     "dt": 3.05,
+     "dir": "in",
+     "line": {
+      "method": "turn/completed",
+      "params": {
+       "threadId": "LEAD",
+       "turn": {
+        "id": "<id-2>",
+        "items": [
+         {
+          "type": "agentMessage",
+          "id": "msg_<id>",
+          "text": "ready",
+          "phase": null,
+          "memoryCitation": null
+         }
+        ],
+        "itemsView": "summary",
+        "status": "completed",
+        "error": null,
+        "durationMs": 944
+       }
+      }
+     }
+    },
+    {
+     "dt": 5.8,
+     "dir": "end",
+     "line": {
+      "exit": 0
+     }
+    }
+   ],
+   "hook": [],
+   "mcp": [
+    {
+     "dt": 2.04,
+     "dir": "start",
+     "line": {
+      "server started": true
+     }
+    },
+    {
+     "dt": 2.04,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "elicitation": {
+         "form": {},
+         "url": {}
+        }
+       },
+       "clientInfo": {
+        "name": "codex-mcp-client",
+        "title": "Codex",
+        "version": "0.146.0"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.04,
+     "dir": "out",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "oc0-mcp",
+        "version": "1"
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.04,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     }
+    },
+    {
+     "dt": 2.05,
+     "dir": "in",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {
+       "_meta": {
+        "progressToken": 0
+       }
+      }
+     }
+    },
+    {
+     "dt": 2.05,
+     "dir": "out",
+     "line": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "tools": [
+        {
+         "name": "echo",
+         "description": "Echo the given text back unchanged.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "text": {
+            "type": "string",
+            "description": "The text."
+           }
+          },
+          "required": [
+           "text"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "model_requests": [
+    {
+     "n": 1,
+     "dt": 2.06,
+     "request_line": "POST /v1/responses",
+     "session": "PLAIN",
+     "model": "glm-5.3-flash:cloud",
+     "effort": {
+      "effort": "medium"
+     },
+     "tools": [
+      "shell_command",
+      "update_plan",
+      "request_user_input",
+      "apply_patch",
+      "view_image"
+     ],
+     "roles": [
+      "developer",
+      "user",
+      "user"
+     ],
+     "last_user_text": "Reply with the single word ready.",
+     "answer": {
+      "status": 200,
+      "bytes": 24536,
+      "dt": 2.43
+     }
+    },
+    {
+     "n": 2,
+     "dt": 2.11,
+     "request_line": "POST /v1/responses",
+     "session": "LEAD",
+     "model": "glm-5.3-flash:cloud",
+     "effort": {
+      "effort": "medium"
+     },
+     "tools": [
+      "list_mcp_resources",
+      "list_mcp_resource_templates",
+      "read_mcp_resource",
+      "request_user_input",
+      "apply_patch",
+      "view_image",
+      "multi_agent_v1{close_agent,resume_agent,send_input,spawn_agent,wait_agent}",
+      "mcp__bvn{echo}"
+     ],
+     "roles": [
+      "developer",
+      "user",
+      "user"
+     ],
+     "last_user_text": "Reply with the single word ready.",
+     "answer": {
+      "status": 200,
+      "bytes": 49536,
+      "dt": 3.12
+     }
+    }
+   ]
+  }
+ ]
+}

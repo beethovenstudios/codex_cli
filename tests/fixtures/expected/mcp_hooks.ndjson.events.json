@@ -1,0 +1,144 @@
+{
+  "events": [
+    {
+      "call": {
+        "args": {
+          "path": "picture.png"
+        },
+        "call_id": "CALL-IMAGE",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "view_image"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "text": "LEAD"
+        },
+        "call_id": "CALL-LEAD-MCP",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "bvn",
+        "rewrite_key": "",
+        "served": "symbols_lookup",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "mcp_tool"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "fork_context": false,
+          "message": "Look the symbol up."
+        },
+        "call_id": "CALL-SPAWN",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "spawn_agent"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "targets": [
+            "THREAD-2"
+          ]
+        },
+        "call_id": "CALL-WAIT",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "multi_agent_v1wait_agent"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "text": "CHILD"
+        },
+        "call_id": "CALL-CHILD-MCP",
+        "caller": "THREAD-2",
+        "hook": "tool",
+        "mcp_server": "bvn",
+        "rewrite_key": "",
+        "served": "symbols_lookup",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "mcp_tool"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "target": "THREAD-2"
+        },
+        "call_id": "CALL-CLOSE",
+        "caller": "",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "multi_agent_v1close_agent"
+      }
+    }
+  ],
+  "failure": "",
+  "learned": {},
+  "logged": [],
+  "state": {
+    "calls": {
+      "call-1": {
+        "dir": "/replay"
+      }
+    },
+    "dir": "/replay",
+    "hook_command": "\\replay\\bvn_hook.cmd",
+    "hooks": "pending",
+    "kept": {},
+    "mcp": {},
+    "mode": "mcp",
+    "server": "bvn",
+    "threads": {
+      "THREAD-1": "call-1"
+    },
+    "turns": {},
+    "waiting": {
+      "call-1": {
+        "method": "thread/start",
+        "params": {
+          "approvalPolicy": "untrusted",
+          "cwd": "/replay",
+          "ephemeral": true,
+          "sandbox": "read-only"
+        },
+        "tag": "thread:call-1"
+      }
+    },
+    "working": "/replay"
+  },
+  "then": null
+}

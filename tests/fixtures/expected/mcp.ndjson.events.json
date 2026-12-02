@@ -1,0 +1,94 @@
+{
+  "events": [
+    {
+      "call": "call-1",
+      "name": "reply",
+      "text": "I will look the symbol up."
+    },
+    {
+      "call": "call-1",
+      "call_id": "CALL-LEAD-MCP",
+      "caller": "",
+      "name": "tool_seen",
+      "tool": "mcp__bvn__symbols_lookup"
+    },
+    {
+      "call": "call-1",
+      "call_id": "CALL-LEAD-MCP",
+      "caller": "",
+      "hook": "permission",
+      "method": "mcpServer/elicitation/request",
+      "name": "permission",
+      "tool": ""
+    },
+    {
+      "call": "call-1",
+      "call_id": "CALL-LEAD-MCP",
+      "caller": "",
+      "name": "tool_done"
+    },
+    {
+      "call": "call-1",
+      "name": "turn_end"
+    },
+    {
+      "call": "call-1",
+      "name": "reply",
+      "text": "The child finished."
+    },
+    {
+      "call": "call-1",
+      "name": "turn_end"
+    }
+  ],
+  "failure": "",
+  "logged": [],
+  "rpc": [
+    {
+      "method": "turn/start",
+      "params": {
+        "input": [
+          {
+            "text": "go",
+            "type": "text"
+          }
+        ],
+        "threadId": "THREAD-1"
+      },
+      "tag": "turn:call-1"
+    }
+  ],
+  "state": {
+    "calls": {
+      "call-1": {
+        "dir": "/replay"
+      }
+    },
+    "dir": "/replay",
+    "hook_command": "\\replay\\bvn_hook.cmd",
+    "hooks": "pending",
+    "kept": {},
+    "mcp": {},
+    "mode": "mcp",
+    "server": "bvn",
+    "threads": {
+      "THREAD-1": "call-1"
+    },
+    "turns": {
+      "call-1": "TURN-2"
+    },
+    "waiting": {
+      "call-1": {
+        "method": "thread/start",
+        "params": {
+          "approvalPolicy": "untrusted",
+          "cwd": "/replay",
+          "ephemeral": true,
+          "sandbox": "read-only"
+        },
+        "tag": "thread:call-1"
+      }
+    },
+    "working": "/replay"
+  }
+}

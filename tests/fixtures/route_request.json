@@ -1,0 +1,107 @@
+{
+ "capture": "PT2",
+ "cli": "codex-cli 0.146.0",
+ "date": "2026-10-25",
+ "route": "-c model_providers.bvn.base_url=\"http://127.0.0.1:<port>/v1\" -c model_providers.bvn.wire_api=\"responses\" -c model_providers.bvn.env_key=\"PT2_ROUTE_KEY\" -c model_provider=bvn",
+ "key": "PT2_ROUTE_KEY held a made-up key, shown here as <key>",
+ "run": "codex exec --json --ephemeral --skip-git-repo-check --ignore-user-config -s read-only --disable shell_tool -m <model> - (prompt: Reply with the single word ready.)",
+ "requests": [
+  {
+   "n": 1,
+   "request_line": "POST /v1/responses",
+   "headers": [
+    [
+     "x-codex-beta-features",
+     "remote_compaction_v2"
+    ],
+    [
+     "x-codex-window-id",
+     "<id>:0"
+    ],
+    [
+     "x-codex-turn-metadata",
+     "<turn metadata: installation, session, thread, turn and window ids, sandbox, and per workspace its git remote URLs, latest commit hash and has_changes>"
+    ],
+    [
+     "x-client-request-id",
+     "<id>"
+    ],
+    [
+     "session-id",
+     "<id>"
+    ],
+    [
+     "thread-id",
+     "<id>"
+    ],
+    [
+     "accept",
+     "text/event-stream"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "authorization",
+     "Bearer <key>"
+    ],
+    [
+     "originator",
+     "codex_exec"
+    ],
+    [
+     "user-agent",
+     "codex_exec/0.146.0 (Windows 10.0.19045; x86_64) dumb (codex_exec; 0.146.0)"
+    ],
+    [
+     "host",
+     "127.0.0.1:<port>"
+    ]
+   ],
+   "body_members": [
+    "model",
+    "instructions",
+    "input",
+    "tools",
+    "tool_choice",
+    "parallel_tool_calls",
+    "reasoning",
+    "store",
+    "stream",
+    "include",
+    "prompt_cache_key",
+    "client_metadata"
+   ],
+   "body_notes": {
+    "model": "<model>",
+    "stream": true,
+    "store": false,
+    "tool_choice": "auto",
+    "parallel_tool_calls": false,
+    "reasoning": {
+     "summary": "auto"
+    },
+    "include": [
+     "reasoning.encrypted_content"
+    ],
+    "tools_count": 3,
+    "input_items": [
+     [
+      "message",
+      "developer"
+     ],
+     [
+      "message",
+      "user"
+     ],
+     [
+      "message",
+      "user"
+     ]
+    ]
+   },
+   "answer_status": 200
+  }
+ ]
+}

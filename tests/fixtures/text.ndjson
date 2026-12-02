@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"THREAD-1"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"reasoning","text":"The user is providing an environment context and then says \"reply with the word ready\". I should just respond with \"ready\" as requested.\n"}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"ready"}}
+{"type":"turn.completed","usage":{"input_tokens":2706,"cached_input_tokens":2536,"cache_write_input_tokens":0,"output_tokens":124,"reasoning_output_tokens":0}}
