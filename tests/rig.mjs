@@ -192,7 +192,7 @@ export async function withCodex(options, body) {
     started.push(child);
     (frame.mode === "run" ? runs : servers).push(child);
     // A child the library kills ends with its kill, unless the case says it outlives it (child.ignoreKill).
-    child.awaitStdin((one) => one.killed).then(() => { if (!child.ignoreKill && !child.exited) child.exit(0); }, () => {});
+    child.onKilled(() => { if (!child.ignoreKill && !child.exited) child.exit(0); });
     engine.poke();
   });
   const state = { verdict: { allow: true }, permitVerdict: { allow: true }, serves: [], permits: [], opens: [], spawns: [], dones: [], served: [] };
