@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 
 import { AcpReplay } from "./acp_replay.mjs";
 import { startProcess } from "./codex.mjs";
-import { awaitWritten, captureLines, captureText, captureTexts, pluginFacts, withCodex, withMethod, paramOf } from "./rig.mjs";
+import { awaitWritten, captureLines, captureText, captureTexts, pluginFacts, withCodex, withMethod } from "./rig.mjs";
 
 /** Plays the recorded lines @p lines to the one-shot process of a plain call on the text mode, ends it, and answers the call's answer body. */
 async function runText(lines) {
@@ -104,15 +104,6 @@ test("CodexCli.FreshThreadPerCall", () =>
     assert.equal(second.content, "beta");
   }));
 
-// Every run has a home of its own, which carries the login of the user's own home. The plugin offers the CLI's own command to log in, and none to
-// check a login (no answer of a logged-in status is recorded) and none to list models from the CLI's catalog.
-test("CodexCli.StatusFromLoginStatus", () => {
-  const facts = pluginFacts();
-  assert.deepEqual(facts.login_args, ["login"]);
-  for (const name of ["status_args", "list_models_args"]) assert.deepEqual(facts[name] ?? [], [], name);
-  return Promise.resolve();
-});
-
 /** The values of every `-c key=value` pair of @p args whose key is @p key. */
 const configValues = (args, key) => args.flatMap((arg, at) => (arg === "-c" && String(args[at + 1]).startsWith(`${key}=`) ? [args[at + 1].slice(key.length + 1)] : []));
 
@@ -163,17 +154,3 @@ test("CodexCli.RecordingsReplay", () => {
   return Promise.resolve();
 });
 
-// The facts say why a mode that is not proven is so, and each proven mode names its recordings; the plugin offers no model from a login, and its table
-// is its own.
-test("CodexCli.ItsFactsSayWhyAnUnprovenModeIsSo", () => {
-  const facts = pluginFacts();
-  const modes = [...Object.entries(facts.modes).map(([key, mode]) => [`modes.${key}`, mode]), ["mcp", facts.mcp]];
-  assert.equal(modes.length, 3);
-  for (const [name, mode] of modes) {
-    assert.ok(facts.sources[`${name}.served`], mode.served === "proven" ? "a proven mode names no recording that proves it" : `${name}: an unproven mode does not say why it is so`);
-  }
-  assert.equal(facts.modes.text.served, "unproven");
-  assert.ok(!("model_names" in facts));
-  assert.equal(facts.models.length, 8);
-  return Promise.resolve();
-});

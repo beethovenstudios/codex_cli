@@ -12,11 +12,6 @@ import { beethoven, caseEngine } from "./beethoven.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const pluginDir = (process.env.BVN_PLUGIN_CHECKOUTS ? join(process.env.BVN_PLUGIN_CHECKOUTS, "codex_cli") : join(here, "..")).replaceAll("\\", "/");
 
-/** The state after the vendor's own start of a one-shot call (the text mode). */
-const TEXT_SETUP = 'state = v.cliStart({ mode: "text", request: { dir: "/replay", transcript: "go", relay: {} } }).state;\n';
-/** The served process: the app-server started on the server mode and one plain call opened on it; the first message of the companion names the thread. */
-const SERVER_SETUP = 'state = v.cliStart({ mode: "server", request: { dir: "/replay", relay: {} } }).state;\n'
-  + 'state = v.cliOpen({ state, call: "call-1", request: { dir: "/replay", transcript: "go", relay: {} } }).state;\n';
 /** The coordinator process (the mcp mode): started with the server named bvn and its relay words, and the coordinator's call opened on it. */
 const COORDINATOR_SETUP = 'const relay = { mcp: ["/replay/relay", "mcp"], hook: ["/replay/relay", "hook"] };\n'
   + 'state = v.cliStart({ mode: "mcp", request: { dir: "/replay", server_name: "bvn", relay } }).state;\n'
@@ -24,9 +19,6 @@ const COORDINATOR_SETUP = 'const relay = { mcp: ["/replay/relay", "mcp"], hook: 
 
 /** One recording: file, seed, setup, feed ("line", "message" or "hook"), the companion stream of a hook recording and how many of its messages are read first. */
 export const RECORDINGS = [
-  { file: "text.ndjson", seed: {}, setup: TEXT_SETUP, feed: "line" },
-  { file: "text_patch.ndjson", seed: {}, setup: TEXT_SETUP, feed: "line" },
-  { file: "server_hooks.ndjson", seed: {}, setup: SERVER_SETUP, feed: "hook", companion: "server.ndjson", after: 1, reads_facts: false },
   { file: "mcp_hooks.ndjson", seed: {}, setup: COORDINATOR_SETUP, feed: "hook", companion: "mcp.ndjson", after: 1, reads_facts: false },
   { file: "mcp.ndjson", seed: {}, setup: COORDINATOR_SETUP, feed: "message" },
 ];

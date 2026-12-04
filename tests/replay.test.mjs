@@ -24,15 +24,12 @@ function replaysToItsStoredExpectation(file) {
   };
 }
 
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/codex_cli_text_ndjson", replaysToItsStoredExpectation("text.ndjson"));
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/codex_cli_text_patch_ndjson", replaysToItsStoredExpectation("text_patch.ndjson"));
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/codex_cli_server_hooks_ndjson", replaysToItsStoredExpectation("server_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/codex_cli_mcp_hooks_ndjson", replaysToItsStoredExpectation("mcp_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/codex_cli_mcp_ndjson", replaysToItsStoredExpectation("mcp.ndjson"));
 
-// Every recording listed is one of the five above.
+// Every recording listed is one of the two above.
 test("CliPluginReplayInventory.EveryRecordingHasAnExpectation", () => {
-  assert.equal(RECORDINGS.length, 5);
+  assert.equal(RECORDINGS.length, 2);
   return Promise.resolve();
 });
 
@@ -49,6 +46,8 @@ test("CliPluginReplayInventory.EveryFixtureIsReplayedOrHasAReasonItIsNot", async
     if (file.startsWith("process_") && file.endsWith(".json")) return "a recorded process run: replayed by the vendor's cases through the rig";
     if (file === "server.ndjson") return "the stream of two calls at once on one process: its second thread belongs to a second call, which the cases open";
     if (file.endsWith(".json")) return "a recorded answer of one command or ask (a listing, a route request): read by the vendor's case";
+    if (file === "text.ndjson" || file === "text_patch.ndjson") return "a one-shot stream: played through the host by the text cases of transcripts.test.mjs and route.test.mjs";
+    if (file === "server_hooks.ndjson") return "the hook inputs of the served mode: played through the host by the cases of served.test.mjs, route.test.mjs and cli.test.mjs";
     if (file.endsWith(".txt")) return "the one-line output of a command (a version, an update): read by the vendor's case";
     return "";
   };

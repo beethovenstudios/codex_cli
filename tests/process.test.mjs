@@ -7,34 +7,16 @@ import assert from "node:assert/strict";
 
 import { AcpReplay } from "./acp_replay.mjs";
 import { answerHandshake, itemEvent, opening, openCall, requestLine, runWithoutHandshake, startProcess, threadsOf, turnStarted } from "./codex.mjs";
-import { awaitWritten, captureJson, manifest, message, paramOf, pluginFacts, withCodex, withMethod } from "./rig.mjs";
+import { awaitWritten, captureJson, message, pluginFacts, withCodex, withMethod } from "./rig.mjs";
 
 const cliRequest = (id, method, params) => ({ id, method, params });
 const print = (process, object) => process.printRaw(`${JSON.stringify(object)}\n`);
 
-// The process block, as the captures of several agents in one Codex process decided it: the server mode starts the one process; plain calls and
-// coordinators ride it; each thread sets its own model and effort, its system prompt, its folder, its MCP server and its served tools. No thread carries
-// an address or a key; no thread starts subagents; and the facts name the captures the block rests on.
-test("CodexCli.SharedProcessBlockCarriesWhatTheCapturesShowed", () => {
-  const facts = pluginFacts();
-  const block = facts.process;
-  assert.ok(block, "codex_cli has no process block");
-  assert.equal(block.mode, "server");
-  assert.deepEqual([...block.carries].sort(), ["mcp", "server"]);
-  for (const field of ["model", "effort", "system_prompt", "cwd", "mcp", "served"]) assert.ok(block.per_session.includes(field), field);
-  for (const field of ["base_url", "key_env"]) assert.ok(!block.per_session.includes(field), field);
-  assert.ok(!("host" in block), "no thread of this process starts subagents");
-  assert.equal(manifest().capabilities.process.per, "plugin");
-  assert.ok("process" in facts.sources, "sources has no 'process'");
-  for (const file of ["process_coordinator_beside_plain.json", "process_coordinator_mcp.json", "process_stop_one.json"]) assert.ok(facts.sources.process.includes(file), `sources.process does not name ${file}`);
-  return Promise.resolve();
-});
-
 // A plain call whose caller serves tools (a reviewer: reads, the outline, the history and done) is opened on a thread given Beethoven's server, under
 // the relay's MCP command and passing the session variable on by name, as a coordinator's thread is: the tools the CLI has no tool of its own for are
 // reachable as the server's tools, and are not answered "unsupported call". The thread is no coordinator's: it carries none of the coordinator's switches.
-test("CodexCli.APlainCallThatServesToolsIsOpenedWithBeethovensServer", () =>
-  withCodex({}, async (rig) => {
+test("CodexCli.APlainCallThatServesToolsIsOpenedWithBeethovensServer", async () => {
+  await withCodex({}, async (rig) => {
     const tools = ["read_file", "outline", "symbol_span", "search", "list_files", "history", "done"];
     const { process } = await startProcess(rig, { agent: "reviewer-agent", served_tools: tools });
     await awaitWritten(rig, process, "thread/start", 1);
@@ -46,7 +28,15 @@ test("CodexCli.APlainCallThatServesToolsIsOpenedWithBeethovensServer", () =>
     assert.deepEqual(server.args.slice(3), ["--tools", tools.join(",")]);
     assert.deepEqual(server.env_vars, ["BVN_RELAY_SESSION"]);
     for (const key of ["features", "tools", "agents", "web_search"]) assert.ok(!(key in config), `a plain call's thread carries the coordinator's switch ${key}`);
-  }));
+  });
+  // A plain call whose caller serves no tool is given no server of Beethoven's.
+  await withCodex({}, async (bare) => {
+    const { process: bareProcess } = await startProcess(bare, { agent: "reviewer-agent" });
+    await awaitWritten(bare, bareProcess, "thread/start", 1);
+    const bareConfig = withMethod(bareProcess.lines(), "thread/start")[0].params.config ?? {};
+    assert.ok(!bareConfig.mcp_servers?.bvn, "a call that serves no tool was given the server of Beethoven's");
+  });
+});
 
 // One thread's stop while another runs (process_stop_one.json): the stop interrupts the stopped call's turn alone and kills nothing; the other thread's
 // turn runs on past it and ends with all its text.

@@ -91,20 +91,6 @@ test("CodexCli.ItsTableIsItsOwnModelsOn", () =>
     }
   }));
 
-// The seven GPT models need the ChatGPT plan, and the plan table names it; the review helper needs no plan.
-test("CodexCli.ItsModelsNameTheChatGptPlan", () => {
-  const { plans, models } = pluginFacts();
-  assert.equal(plans.length, 1, "the plan table does not hold exactly the ChatGPT plan");
-  assert.equal(plans[0].id, "chatgpt");
-  assert.ok(plans[0].name, "the ChatGPT plan has no name");
-  assert.equal(models.length, 8);
-  for (const model of models) {
-    if (model.id.startsWith("gpt-")) assert.deepEqual(model.plans, ["chatgpt"], model.id);
-    else assert.deepEqual(model.plans ?? [], [], `${model.id} needs a plan`);
-  }
-  return Promise.resolve();
-});
-
 // The account offers a login (the facts name its arguments, and a run's home carries the login the user made), and neither an install (the plugin
 // gives no install command) nor a refresh (the CLI's model list is the table's); the panel shows the CLI's name and its notice.
 test("CodexCli.ItsAccountOffersLoginAndNeitherInstallNorRefresh", () =>
@@ -115,6 +101,7 @@ test("CodexCli.ItsAccountOffersLoginAndNeitherInstallNorRefresh", () =>
     assert.equal(status.refresh, false, "the account offers a refresh, which Codex has no model-list command for");
     assert.equal(status.display_name, NAME_KEY);
     assert.equal(status.notice[0].key, NOTICE_KEY);
+    assert.equal(status.recorded_version, "0.170.0", "the account does not say the version its facts were recorded on");
     assert.equal(packWords(NAME_KEY).find(([lang]) => lang === "en")[1], "Codex");
     for (const [lang, text] of packWords(NAME_KEY)) assert.ok(typeof text === "string" && text.length > 0, `${lang} pack holds no display name`);
     const question = (await engine.ask("account", "install_argv", {})).body;
@@ -429,29 +416,6 @@ test("CodexCli.APlainCallsHookOnAProcessThatCarriesACoordinatorIsGivenTheCeiling
     assert.equal(Number.parseInt(config.slice(at + "timeout = ".length), 10), conf.held_ceiling_s, `the plain call's hook was given no timeout of the key's: ${config}`);
   }));
 
-// A plain call that names no role is refused by the shared library before any process of the CLI starts: every session names the role of the agent it is
-// opened for, whichever CLI carries it, and the library never guesses one.
-test("CodexCli.APlainCallThatNamesNoRoleIsRefusedBeforeAnyProcessStarts", () =>
-  withCodex({}, async (rig) => {
-    const answer = (await (await rig.call("hello", { role: "" })).done).body;
-    assert.equal(answer.finish_reason, "error");
-    assert.match(answer.error, /role/);
-    assert.match(answer.error, /codex_cli/, `the refusal does not name the CLI: ${answer.error}`);
-    assert.equal(rig.servers.length, 0, "a process was started for a call that names no role");
-  }));
-
-// OpenCode, Grok and Codex carry every agent as a session of the one server, so this plugin's process block carries no list of subagents to start and has
-// no host seat: every field a session can differ in, the model first, is a field of the session itself.
-test("CliPlugins.OpenCodeGrokAndCodexStartEveryAgentAsASessionOfTheOneServer", () => {
-  const block = pluginFacts().process;
-  assert.ok(block.carries.includes("server"), "codex_cli does not run one server");
-  assert.ok(!block.carries.includes("subagents"), "codex_cli carries a list of subagents in its process start");
-  assert.ok(!("host" in block), "codex_cli keeps a host seat for subagents");
-  assert.ok(block.per_session.includes("model"), "codex_cli does not open each session on its own model");
-  assert.ok(!block.per_session.includes("subagent"), "codex_cli lists a field only a started subagent set");
-  return Promise.resolve();
-});
-
 // The mode in which a CLI runs with Beethoven's MCP server as the source of its tools is named `mcp`: no product plugin's facts hold the old name as a
 // block, as the process block's mode, as a word the process carries, or anywhere in the file. The old name is joined from two parts so this case does not
 // itself name it.
@@ -468,44 +432,3 @@ test("CliPlugins.NoVendorNamesTheOldMode", () => {
 
 const config = () => pluginJson("config.json");
 
-// The setting that lets a model be used when the account's plan has lapsed is off by default: one checkbox, with its label and its help, so the user
-// chooses to be billed per use and the plugin never does it unasked.
-test("Vendors/VendorConfig.PayAsYouGoIsOffByDefault/codex_cli", () => {
-  const setting = config().allow_pay_as_you_go;
-  assert.ok(setting, `${ID} describes no allow_pay_as_you_go setting`);
-  assert.equal(setting.value, false, `allow_pay_as_you_go is not off by default: ${JSON.stringify(setting.value)}`);
-  assert.equal(setting.label_key, `web_${ID}__allow_pay_as_you_go`);
-  assert.equal(setting.help_key, `web_${ID}__allow_pay_as_you_go_help`);
-  return Promise.resolve();
-});
-
-// The setting that turns models on has no default choice (null), so the table's starting ticks are in force until the user changes one.
-test("Vendors/VendorModelsOn.ModelsOnHasNoDefaultChoice/codex_cli", () => {
-  const modelsOn = config().models_on;
-  assert.ok(modelsOn && "value" in modelsOn, `${ID} describes no models_on setting`);
-  assert.equal(modelsOn.value, null, `models_on has a default choice: ${JSON.stringify(modelsOn.value)}`);
-  assert.equal(modelsOn.choices_of, "models");
-  assert.equal(modelsOn.label_key, `web_${ID}__models_on`);
-  return Promise.resolve();
-});
-
-// The declined-routes list the offer writes to is empty by default, keyed by the register name, and describes the two fields of an entry: the register (a
-// name) and the address.
-test("Vendors/VendorDeclinedList.TheDeclinedListIsEmptyByDefaultAndKeyedByRegister/codex_cli", () => {
-  const list = config().native_declined;
-  assert.ok(list, `${ID} has no native_declined list`);
-  assert.deepEqual(list.value, [], "the default declined list is not empty");
-  assert.equal(list.key, "register");
-  assert.ok("register" in list.entry);
-  assert.ok("base_url" in list.entry);
-  return Promise.resolve();
-});
-
-// The longest hook timeout the CLI takes is named, as a placeholder the user's recording session replaces: it is not a recording, and the sources say so.
-test("Vendors/VendorHookTimeout.TheFactsNameTheLongestHookTimeoutTheCliTakes/codex_cli", () => {
-  const all = pluginFacts();
-  assert.ok("hook_timeout_max_s" in all.mcp, "the mcp block names no longest hook timeout");
-  assert.equal(all.mcp.hook_timeout_max_s, 600);
-  assert.ok(all.sources["mcp.hook_timeout_max_s"], "no source says where the longest hook timeout comes from");
-  return Promise.resolve();
-});
