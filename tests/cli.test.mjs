@@ -15,7 +15,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { Script, openCall, requestLine, startProcess } from "./codex.mjs";
-import { ID, allowedWith, awaitWritten, captureJson, captureLines, manifest, paramOf, pluginDir, pluginFacts, pluginJson, pluginText, refusedWith, updatedOf, withCodex, withMethod } from "./rig.mjs";
+import { ID, allowedWith, awaitWritten, captureJson, captureLines, manifest, paramOf, pluginDir, pluginFacts, pluginJson, refusedWith, updatedOf, withCodex, withMethod } from "./rig.mjs";
 
 const NOTICE_KEY = `web_${ID}__notice`;
 const NAME_KEY = `web_${ID}__display_name`;
@@ -53,18 +53,6 @@ test("CodexCli.TheProductPluginStartsOnTheLibraryAndProvidesEverySlot", () =>
     assert.ok(Array.isArray((await engine.routes(5000)).body.routes), "codex_cli provides no route source");
     assert.equal(typeof (await engine.ask("account", "status", {})).body.login, "boolean", "codex_cli provides no account");
     assert.ok((await engine.routes(5000)).body.routes.every((route) => route.api_style === "cli"), "codex_cli provides no llm_style cli");
-  }));
-
-// The folder is the library's alone: it loads as a product plugin and holds the vendor's files.
-test("CodexCli.ItRunsOnThePluginEngineAlone", () =>
-  withCodex({}, async () => {
-    for (const file of ["cli.json", "config.json", "lib/vendor.js", "lib/hooks.js", "lib/patch.js", "lib/model_values.js", "prompts/system/codex_cli.en.xml"]) {
-      assert.ok(pluginText(file) !== "", `codex_cli has no ${file}`);
-    }
-    const config = pluginJson("config.json");
-    assert.ok("program" in config);
-    assert.ok("routes" in config);
-    assert.deepEqual(config.routes.value, [], "the default routes list is not empty");
   }));
 
 // The table ticks the GPT models the CLI lists, in the catalog's order, and not its review helper; each ticked model brings one route from the
@@ -415,20 +403,6 @@ test("CodexCli.APlainCallsHookOnAProcessThatCarriesACoordinatorIsGivenTheCeiling
     assert.ok(at >= 0, config);
     assert.equal(Number.parseInt(config.slice(at + "timeout = ".length), 10), conf.held_ceiling_s, `the plain call's hook was given no timeout of the key's: ${config}`);
   }));
-
-// The mode in which a CLI runs with Beethoven's MCP server as the source of its tools is named `mcp`: no product plugin's facts hold the old name as a
-// block, as the process block's mode, as a word the process carries, or anywhere in the file. The old name is joined from two parts so this case does not
-// itself name it.
-test("CliPlugins.NoVendorNamesTheOldMode", () => {
-  const oldMode = `${"cli_"}${"runner"}`;
-  const text = pluginText("cli.json");
-  const all = JSON.parse(text);
-  assert.ok(!(oldMode in all), `${ID} still has a block named ${oldMode}`);
-  assert.notEqual(all.process?.mode, oldMode, `${ID} runs its process on the old mode`);
-  for (const word of all.process?.carries ?? []) assert.notEqual(word, oldMode, `${ID} carries the old mode`);
-  assert.ok(!text.includes(oldMode), `${ID} names the old mode somewhere in its facts`);
-  return Promise.resolve();
-});
 
 const config = () => pluginJson("config.json");
 

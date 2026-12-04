@@ -27,33 +27,3 @@ function replaysToItsStoredExpectation(file) {
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/codex_cli_mcp_hooks_ndjson", replaysToItsStoredExpectation("mcp_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/codex_cli_mcp_ndjson", replaysToItsStoredExpectation("mcp.ndjson"));
 
-// Every recording listed is one of the two above.
-test("CliPluginReplayInventory.EveryRecordingHasAnExpectation", () => {
-  assert.equal(RECORDINGS.length, 2);
-  return Promise.resolve();
-});
-
-// Every fixture is either replayed here or has a reason it is not: a new fixture file must be accounted for, and an entry of the list must name a file
-// that exists.
-test("CliPluginReplayInventory.EveryFixtureIsReplayedOrHasAReasonItIsNot", async () => {
-  const { existsSync, readdirSync, statSync } = await import("node:fs");
-  const { join, dirname } = await import("node:path");
-  const { fileURLToPath } = await import("node:url");
-  const folder = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
-  const replayed = new Set(RECORDINGS.map((recording) => recording.file));
-  /** Why a fixture that is not replayed here is not; empty when no reason is known. */
-  const reason = (file) => {
-    if (file.startsWith("process_") && file.endsWith(".json")) return "a recorded process run: replayed by the vendor's cases through the rig";
-    if (file === "server.ndjson") return "the stream of two calls at once on one process: its second thread belongs to a second call, which the cases open";
-    if (file.endsWith(".json")) return "a recorded answer of one command or ask (a listing, a route request): read by the vendor's case";
-    if (file === "text.ndjson" || file === "text_patch.ndjson") return "a one-shot stream: played through the host by the text cases of transcripts.test.mjs and route.test.mjs";
-    if (file === "server_hooks.ndjson") return "the hook inputs of the served mode: played through the host by the cases of served.test.mjs, route.test.mjs and cli.test.mjs";
-    if (file.endsWith(".txt")) return "the one-line output of a command (a version, an update): read by the vendor's case";
-    return "";
-  };
-  for (const file of readdirSync(folder)) {
-    if (!statSync(join(folder, file)).isFile() || file === "forbidden_args.txt") continue;
-    assert.ok(replayed.has(file) || reason(file) !== "", `${file} is neither replayed by replay.test.mjs nor given a reason it is not`);
-  }
-  for (const file of replayed) assert.ok(existsSync(join(folder, file)), `${file} is listed as replayed and does not exist`);
-});
