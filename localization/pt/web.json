@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Modelos que o Codex responde",
         "web_codex_cli__models_on_help": "Uma rota só é criada para um modelo marcado. No início, os modelos do Codex estão marcados. Um modelo que aparece mais tarde começa desmarcado. Suas próprias rotas são mantidas, estejam marcadas ou não.",
         "web_codex_cli__allow_pay_as_you_go": "Permitir pagamento por uso",
-        "web_codex_cli__allow_pay_as_you_go_help": "Usar um modelo cujo plano expirou, cobrado por uso. Desligado: um modelo cujo plano expirou não é oferecido. Vale a partir do próximo carregamento."
+        "web_codex_cli__allow_pay_as_you_go_help": "Usar um modelo cujo plano expirou, cobrado por uso. Desligado: um modelo cujo plano expirou não é oferecido. Vale a partir do próximo carregamento.",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "Cada execução grava a sua própria cópia dos arquivos de trabalho da CLI (armazenamentos sqlite, as suas skills e uma entrada de confiança, cerca de 10 MB) numa pasta dentro da pasta da sessão, que é removida com a sessão. O marketplace, os apps, a análise e a verificação de atualizações da CLI estão desligados, de modo que o servidor do modelo é o único endereço que uma execução alcança."
     }
 }

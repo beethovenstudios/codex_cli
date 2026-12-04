@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Modelli a cui risponde Codex",
         "web_codex_cli__models_on_help": "Una rotta viene creata solo per un modello selezionato. All'inizio sono selezionati i modelli di Codex. Un modello che compare più tardi parte non selezionato. Le tue rotte restano, qualunque cosa sia selezionata.",
         "web_codex_cli__allow_pay_as_you_go": "Consenti il pagamento a consumo",
-        "web_codex_cli__allow_pay_as_you_go_help": "Usa un modello il cui piano è scaduto, addebitato a consumo. Disattivato: un modello il cui piano è scaduto non viene offerto. Ha effetto dal prossimo caricamento."
+        "web_codex_cli__allow_pay_as_you_go_help": "Usa un modello il cui piano è scaduto, addebitato a consumo. Disattivato: un modello il cui piano è scaduto non viene offerto. Ha effetto dal prossimo caricamento.",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "Ogni esecuzione scrive la propria copia dei file di lavoro della CLI (archivi sqlite, le sue skill e una voce di fiducia, circa 10 MB) in una cartella dentro la cartella della sessione, che viene rimossa con la sessione. Il marketplace, le app, l'analisi e il controllo degli aggiornamenti della CLI sono disattivati, quindi il server del modello è l'unico indirizzo che un'esecuzione raggiunge."
     }
 }

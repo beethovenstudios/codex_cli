@@ -5,8 +5,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
 import { Script, opening, openCall, rateLimits, requestLine, startProcess } from "./codex.mjs";
-import { awaitWritten, captureTexts, message, pluginFacts, pluginText, withCodex } from "./rig.mjs";
+import { ID, awaitWritten, captureTexts, message, pluginDir, pluginFacts, pluginText, withCodex } from "./rig.mjs";
 
 const MODEL = "gpt-5.5";
 const BASE_INSTRUCTIONS = "You are a coding agent.";
@@ -106,9 +109,13 @@ test("CodexCli.AnImportedRouteSpeaksResponsesAtItsAddress", () =>
 // only address a run reaches. The account hands it to the panel.
 test("CodexCli.ItsFactsDeclareTheirNotice", () =>
   withCodex({}, async ({ engine }) => {
-    const { notice } = pluginFacts();
-    for (const part of ["sqlite", "10 MB", "removed with the session", "model's server"]) assert.ok(notice.includes(part), notice);
-    assert.equal((await engine.ask("account", "status", {})).body.notice, notice, "the panel is not shown the plugin's notice");
+    assert.equal(pluginFacts().notice, true);
+    const key = `web_${ID}__notice`;
+    const packs = readdirSync(join(pluginDir, "localization")).map((lang) => [lang, JSON.parse(readFileSync(join(pluginDir, "localization", lang, "web.json"), "utf8")).web?.[key]]);
+    for (const [lang, text] of packs) assert.equal(typeof text, "string", `${lang} pack holds no notice`);
+    const english = packs.find(([lang]) => lang === "en")[1];
+    for (const part of ["sqlite", "10 MB", "removed with the session", "model's server"]) assert.ok(english.includes(part), english);
+    assert.equal((await engine.ask("account", "status", {})).body.notice[0].key, key, "the panel is not given the plugin's notice key");
   }));
 
 /** The switches the notice promises are in the arguments of the start of a mode. */

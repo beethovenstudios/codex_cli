@@ -11,13 +11,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { Script, openCall, requestLine, startProcess } from "./codex.mjs";
 import { ID, allowedWith, awaitWritten, captureJson, captureLines, manifest, paramOf, pluginDir, pluginFacts, pluginJson, pluginText, refusedWith, updatedOf, withCodex, withMethod } from "./rig.mjs";
 
-const NOTICE = () => pluginFacts().notice;
+const NOTICE_KEY = `web_${ID}__notice`;
+const NAME_KEY = `web_${ID}__display_name`;
+/** Every language folder of the plugin's packs, each with what its web.json holds under the key (undefined: the key is missing). */
+const packWords = (key) => readdirSync(join(pluginDir, "localization")).map((lang) => [lang, JSON.parse(readFileSync(join(pluginDir, "localization", lang, "web.json"), "utf8")).web?.[key]]);
 
 // ---- the plugin on the library ----------------------------------------------------------------------------------------------------------
 
@@ -110,8 +113,10 @@ test("CodexCli.ItsAccountOffersLoginAndNeitherInstallNorRefresh", () =>
     assert.equal(status.login, true, "the account offers no login");
     assert.equal(status.install, false, "the account offers an install, which Codex has no command for");
     assert.equal(status.refresh, false, "the account offers a refresh, which Codex has no model-list command for");
-    assert.equal(status.display_name, "Codex");
-    assert.equal(status.notice, NOTICE());
+    assert.equal(status.display_name, NAME_KEY);
+    assert.equal(status.notice[0].key, NOTICE_KEY);
+    assert.equal(packWords(NAME_KEY).find(([lang]) => lang === "en")[1], "Codex");
+    for (const [lang, text] of packWords(NAME_KEY)) assert.ok(typeof text === "string" && text.length > 0, `${lang} pack holds no display name`);
     const question = (await engine.ask("account", "install_argv", {})).body;
     assert.ok(!(question.argv?.length > 0), "the plugin gave an install command");
     assert.ok(!question.install_id, "the plugin gave an install id");

@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Modelos que responde Codex",
         "web_codex_cli__models_on_help": "Solo se crea una ruta para un modelo marcado. Al principio están marcados los modelos de Codex. Un modelo que aparece más tarde empieza sin marcar. Tus propias rutas se conservan estén marcadas o no.",
         "web_codex_cli__allow_pay_as_you_go": "Permitir pago por uso",
-        "web_codex_cli__allow_pay_as_you_go_help": "Usar un modelo cuyo plan ha caducado, facturado por uso. Desactivado: un modelo cuyo plan caducó no se ofrece. Se aplica desde la próxima carga."
+        "web_codex_cli__allow_pay_as_you_go_help": "Usar un modelo cuyo plan ha caducado, facturado por uso. Desactivado: un modelo cuyo plan caducó no se ofrece. Se aplica desde la próxima carga.",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "Cada ejecución escribe su propia copia de los archivos de trabajo de la CLI (almacenes sqlite, sus skills y una entrada de confianza, unos 10 MB) en una carpeta dentro de la carpeta de la sesión, que se elimina con la sesión. El mercado, las apps, la analítica y la comprobación de actualizaciones de la CLI están desactivados, de modo que el servidor del modelo es la única dirección a la que llega una ejecución."
     }
 }

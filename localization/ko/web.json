@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Codex가 응답하는 모델",
         "web_codex_cli__models_on_help": "경로는 체크한 모델에 대해서만 만들어집니다. 처음에는 Codex 모델이 체크되어 있습니다. 나중에 새로 나타난 모델은 체크되지 않은 상태로 시작합니다. 직접 만든 경로는 체크 여부와 상관없이 유지됩니다.",
         "web_codex_cli__allow_pay_as_you_go": "종량제 허용",
-        "web_codex_cli__allow_pay_as_you_go_help": "플랜이 만료된 모델을 사용량 기준으로 청구하여 사용합니다. 끄면 플랜이 만료된 모델은 제공되지 않습니다. 다음 로드부터 적용됩니다."
+        "web_codex_cli__allow_pay_as_you_go_help": "플랜이 만료된 모델을 사용량 기준으로 청구하여 사용합니다. 끄면 플랜이 만료된 모델은 제공되지 않습니다. 다음 로드부터 적용됩니다.",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "실행할 때마다 CLI의 작업 파일(sqlite 저장소, 스킬, 신뢰 항목, 약 10MB)의 고유한 사본이 세션 폴더 안의 폴더에 기록되며, 세션과 함께 삭제됩니다. CLI의 마켓플레이스, 앱, 분석, 업데이트 확인은 꺼져 있어서 실행이 접근하는 주소는 모델의 서버뿐입니다."
     }
 }

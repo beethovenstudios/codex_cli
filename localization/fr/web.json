@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Modèles auxquels Codex répond",
         "web_codex_cli__models_on_help": "Une route n'est créée que pour un modèle coché. Au départ, les modèles de Codex sont cochés. Un modèle qui apparaît plus tard démarre décoché. Vos propres routes sont conservées, cochées ou non.",
         "web_codex_cli__allow_pay_as_you_go": "Autoriser le paiement à l'usage",
-        "web_codex_cli__allow_pay_as_you_go_help": "Utiliser un modèle dont l'abonnement a expiré, facturé à l'usage. Désactivé : un modèle dont l'abonnement a expiré n'est pas proposé. Pris en compte dès le prochain chargement."
+        "web_codex_cli__allow_pay_as_you_go_help": "Utiliser un modèle dont l'abonnement a expiré, facturé à l'usage. Désactivé : un modèle dont l'abonnement a expiré n'est pas proposé. Pris en compte dès le prochain chargement.",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "Chaque exécution écrit sa propre copie des fichiers de travail de la CLI (bases sqlite, ses skills et une entrée de confiance, environ 10 Mo) dans un dossier à l'intérieur du dossier de la session, supprimé avec la session. La place de marché, les apps, les statistiques et la vérification des mises à jour de la CLI sont désactivées, si bien que le serveur du modèle est la seule adresse qu'une exécution atteint."
     }
 }

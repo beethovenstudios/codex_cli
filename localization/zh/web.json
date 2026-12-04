@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Codex 响应的模型",
         "web_codex_cli__models_on_help": "只为已勾选的模型创建路由。起初勾选 Codex 的模型。之后新出现的模型起初不勾选。无论是否勾选，你自己的路由都会保留。",
         "web_codex_cli__allow_pay_as_you_go": "允许按量付费",
-        "web_codex_cli__allow_pay_as_you_go_help": "使用套餐已失效的模型，按用量计费。关闭时，套餐已失效的模型不会提供。下次加载起生效。"
+        "web_codex_cli__allow_pay_as_you_go_help": "使用套餐已失效的模型，按用量计费。关闭时，套餐已失效的模型不会提供。下次加载起生效。",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "每次运行都会把 CLI 工作文件（sqlite 存储、它的技能和一条信任记录，约 10 MB）的专属副本写入会话文件夹内的一个文件夹，并随会话一起删除。CLI 的市场、应用、分析和更新检查均已关闭，因此一次运行所能访问的唯一地址就是模型的服务器。"
     }
 }

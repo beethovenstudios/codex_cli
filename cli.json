@@ -90,7 +90,7 @@
     "sends_route_models": true,
     "per_session": ["model", "effort", "system_prompt", "cwd", "mcp", "served", "max_turns"]
   },
-  "notice": "Every run writes its own copy of the CLI's working files (sqlite stores, its skills and a trust entry, about 10 MB) into a folder inside the session's folder, which is removed with the session. The CLI's marketplace, apps, analytics and update check are switched off, so the model's server is the only address a run reaches.",
+  "notice": true,
   "note": "Every run gets a home of its own inside the session's folder, so nothing of your own Codex home (its hooks, servers or instruction files) reaches a run but your login: the run's auth.json is a hard link to the one in your Codex home, so a run signs in as you, and a refresh of the login reaches your own file. Log in with Login (codex login) if you have not. A run whose session folder is on another drive than your home gets no link and asks for its own login; a route may also bring its own server and key.",
   "sources": {
     "version_args": "the version command prints the version on its own line: the recorded line is tests/fixtures/cli_plugins/codex_cli/version.txt",

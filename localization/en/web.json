@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Models Codex answers",
         "web_codex_cli__models_on_help": "A route is made only for a ticked model. The Codex models are ticked at first. A model that first appears later starts unticked. Your own routes are kept whatever is ticked.",
         "web_codex_cli__allow_pay_as_you_go": "Allow pay as you go",
-        "web_codex_cli__allow_pay_as_you_go_help": "Use a model whose plan has lapsed, billed per use. Off: a model whose plan lapsed is not offered. Takes effect from the next load."
+        "web_codex_cli__allow_pay_as_you_go_help": "Use a model whose plan has lapsed, billed per use. Off: a model whose plan lapsed is not offered. Takes effect from the next load.",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "Every run writes its own copy of the CLI's working files (sqlite stores, its skills and a trust entry, about 10 MB) into a folder inside the session's folder, which is removed with the session. The CLI's marketplace, apps, analytics and update check are switched off, so the model's server is the only address a run reaches."
     }
 }

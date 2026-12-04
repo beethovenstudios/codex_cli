@@ -9,6 +9,8 @@
         "web_codex_cli__models_on": "Modelle, die Codex beantwortet",
         "web_codex_cli__models_on_help": "Nur für ein angehaktes Modell wird eine Route angelegt. Zunächst sind die Codex-Modelle angehakt. Ein Modell, das später neu erscheint, beginnt nicht angehakt. Deine eigenen Routen bleiben erhalten, egal was angehakt ist.",
         "web_codex_cli__allow_pay_as_you_go": "Nutzungsabhängige Abrechnung erlauben",
-        "web_codex_cli__allow_pay_as_you_go_help": "Ein Modell nutzen, dessen Tarif abgelaufen ist, abgerechnet pro Nutzung. Aus: Ein Modell mit abgelaufenem Tarif wird nicht angeboten. Gilt ab dem nächsten Laden."
+        "web_codex_cli__allow_pay_as_you_go_help": "Ein Modell nutzen, dessen Tarif abgelaufen ist, abgerechnet pro Nutzung. Aus: Ein Modell mit abgelaufenem Tarif wird nicht angeboten. Gilt ab dem nächsten Laden.",
+        "web_codex_cli__display_name": "Codex",
+        "web_codex_cli__notice": "Jeder Lauf schreibt seine eigene Kopie der Arbeitsdateien der CLI (sqlite-Speicher, ihre Skills und einen Vertrauenseintrag, etwa 10 MB) in einen Ordner innerhalb des Sitzungsordners, der mit der Sitzung entfernt wird. Marktplatz, Apps, Analysen und Updateprüfung der CLI sind abgeschaltet, sodass der Server des Modells die einzige Adresse ist, die ein Lauf erreicht."
     }
 }
