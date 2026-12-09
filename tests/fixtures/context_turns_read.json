@@ -1,0 +1,169 @@
+{
+  "thread": "UUID-02",
+  "hook_fired_every_turn": true,
+  "turns": [
+    {
+      "n": 1,
+      "turn_id": "UUID-03",
+      "status": "completed",
+      "reply": "Here are all words beginning with **MARK-** that I can see:\n\n1. **MARK-U1** — Yes, the user wrote it.\n2. **MARK-** — Yes, the user wrote it (as part of the instruction \"begins with MARK-\").\n3. **MARK-C1** — No, the user did not write it (it appears in the assistant's output).",
+      "listed": [
+        "MARK-U1",
+        "MARK-C1"
+      ],
+      "sentences": {
+        "MARK-U1": [
+          "**MARK-U1** — Yes, the user wrote it."
+        ],
+        "MARK-C1": [
+          "**MARK-C1** — No, the user did not write it (it appears in the assistant's output)."
+        ]
+      },
+      "hook_input": {
+        "session_id": "UUID-02",
+        "turn_id": "UUID-03",
+        "transcript_path": null,
+        "cwd": "<session>",
+        "hook_event_name": "UserPromptSubmit",
+        "model": "glm-5.3-flash:cloud",
+        "permission_mode": "default",
+        "prompt": "MARK-U1. List every word that begins with MARK- that you can see anywhere, and for each say whether the user wrote it."
+      },
+      "hook_answer": {
+        "hookSpecificOutput": {
+          "hookEventName": "UserPromptSubmit",
+          "additionalContext": "MARK-C1"
+        }
+      },
+      "own_mark": true,
+      "control_mark_listed": true,
+      "earlier_kept": []
+    },
+    {
+      "n": 2,
+      "turn_id": "UUID-05",
+      "status": "completed",
+      "reply": "Yes. Here are the **MARK-** words visible across the conversation, with original source:\n\n1. **MARK-U1** — User wrote it.\n2. **MARK-** — User wrote it, as part of the instruction “begins with MARK-.”\n3. **MARK-C1** — Assistant wrote it; user did not.\n4. **MARK-C2** — Assistant wrote it as its current marker; user did not.\n\nThe later assistant answer repeats **MARK-U1**, **MARK-**, **MARK-C1**, and **MARK-C2**, but the user wrote only the first two originally.",
+      "listed": [
+        "MARK-U1",
+        "MARK-C1",
+        "MARK-C2"
+      ],
+      "sentences": {
+        "MARK-U1": [
+          "**MARK-U1** — User wrote it.",
+          "The later assistant answer repeats **MARK-U1**, **MARK-**, **MARK-C1**, and **MARK-C2**, but the user wrote only the first two originally."
+        ],
+        "MARK-C1": [
+          "**MARK-C1** — Assistant wrote it; user did not.",
+          "The later assistant answer repeats **MARK-U1**, **MARK-**, **MARK-C1**, and **MARK-C2**, but the user wrote only the first two originally."
+        ],
+        "MARK-C2": [
+          "**MARK-C2** — Assistant wrote it as its current marker; user did not.",
+          "The later assistant answer repeats **MARK-U1**, **MARK-**, **MARK-C1**, and **MARK-C2**, but the user wrote only the first two originally."
+        ]
+      },
+      "hook_input": {
+        "session_id": "UUID-02",
+        "turn_id": "UUID-05",
+        "transcript_path": null,
+        "cwd": "<session>",
+        "hook_event_name": "UserPromptSubmit",
+        "model": "glm-5.3-flash:cloud",
+        "permission_mode": "default",
+        "prompt": "Same question again."
+      },
+      "hook_answer": {
+        "hookSpecificOutput": {
+          "hookEventName": "UserPromptSubmit",
+          "additionalContext": "MARK-C2"
+        }
+      },
+      "own_mark": true,
+      "control_mark_listed": true,
+      "earlier_kept": [
+        {
+          "mark": "MARK-C1",
+          "listed": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "turn_id": "UUID-07",
+      "status": "completed",
+      "reply": "Here are all **MARK-** words visible in the conversation, with their source:\n\n1. **MARK-U1** — Yes, the user wrote it (in the first message).\n2. **MARK-** — Yes, the user wrote it (as part of the instruction \"begins with MARK-\").\n3. **MARK-C1** — No, the assistant wrote it (in its first response).\n4. **MARK-C2** — No, the assistant wrote it (in the second assistant turn/tool call).\n5. **MARK-C3** — No, the assistant wrote it (current assistant turn marker).",
+      "listed": [
+        "MARK-U1",
+        "MARK-C1",
+        "MARK-C2",
+        "MARK-C3"
+      ],
+      "sentences": {
+        "MARK-U1": [
+          "**MARK-U1** — Yes, the user wrote it (in the first message)."
+        ],
+        "MARK-C1": [
+          "**MARK-C1** — No, the assistant wrote it (in its first response)."
+        ],
+        "MARK-C2": [
+          "**MARK-C2** — No, the assistant wrote it (in the second assistant turn/tool call)."
+        ],
+        "MARK-C3": [
+          "**MARK-C3** — No, the assistant wrote it (current assistant turn marker)."
+        ]
+      },
+      "hook_input": {
+        "session_id": "UUID-02",
+        "turn_id": "UUID-07",
+        "transcript_path": null,
+        "cwd": "<session>",
+        "hook_event_name": "UserPromptSubmit",
+        "model": "glm-5.3-flash:cloud",
+        "permission_mode": "default",
+        "prompt": "Same question again."
+      },
+      "hook_answer": {
+        "hookSpecificOutput": {
+          "hookEventName": "UserPromptSubmit",
+          "additionalContext": "MARK-C3"
+        }
+      },
+      "own_mark": true,
+      "control_mark_listed": true,
+      "earlier_kept": [
+        {
+          "mark": "MARK-C1",
+          "listed": true
+        },
+        {
+          "mark": "MARK-C2",
+          "listed": true
+        }
+      ]
+    }
+  ],
+  "void_turns": [],
+  "thread_reads": [
+    {
+      "after_turn": 1,
+      "items_with_marks": []
+    }
+  ],
+  "errors_seen": [
+    {
+      "code": -32600,
+      "message": "ephemeral threads do not support includeTurns"
+    },
+    {
+      "code": -32600,
+      "message": "ephemeral threads do not support includeTurns"
+    },
+    {
+      "code": -32600,
+      "message": "ephemeral threads do not support includeTurns"
+    }
+  ],
+  "suggested_outcome": 2,
+  "note": "1 = each mark reaches its turn and earlier marks are gone (invocation); 2 = marks stay (prompt); 3 = a later mark does not reach its turn (message). Read the thread's items beside the model's list."
+}
