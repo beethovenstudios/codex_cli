@@ -32,5 +32,9 @@
     "dialog": {},
     "installer": {},
     "locale": { "prefix": "web_codex_cli__" }
+  },
+  "targets": {
+    "login": { "act": "console", "program": "codex", "args": ["login"] },
+    "update": { "act": "update", "program": "codex", "args": ["update"] }
   }
 }
