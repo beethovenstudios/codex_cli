@@ -19,6 +19,21 @@ import { ID, allowedWith, awaitWritten, captureJson, captureLines, manifest, par
 
 const NOTICE_KEY = `web_${ID}__notice`;
 const NAME_KEY = `web_${ID}__display_name`;
+
+/** The key of the notice the plugin's section shows: the section is pushed with the first status answer, and the notice is its Note `notice`. */
+async function sectionNoticeKey(engine) {
+  const frame = await engine.section();
+  const found = [];
+  const walk = (node) => {
+    if (node && typeof node === "object") {
+      if (node.id === "notice") found.push(node.words?.key);
+      for (const child of node.children ?? []) walk(child);
+    }
+  };
+  walk(frame?.tree ?? frame);
+  return found[0];
+}
+
 /** Every language folder of the plugin's packs, each with what its web.json holds under the key (undefined: the key is missing). */
 const packWords = (key) => readdirSync(join(pluginDir, "localization")).map((lang) => [lang, JSON.parse(readFileSync(join(pluginDir, "localization", lang, "web.json"), "utf8")).web?.[key]]);
 
@@ -51,7 +66,7 @@ test("CodexCli.TheProductPluginStartsOnTheLibraryAndProvidesEverySlot", () =>
     assert.equal(vendor.started.id, ID, "the library or codex_cli did not load");
     assert.deepEqual(vendor.started.libraries, ["cli_host"]);
     assert.ok(Array.isArray((await engine.routes(5000)).body.routes), "codex_cli provides no route source");
-    assert.equal(typeof (await engine.ask("account", "status", {})).body.login, "boolean", "codex_cli provides no account");
+    assert.equal((await engine.ask("account", "status", {})).body.display_name, NAME_KEY, "codex_cli provides no account");
     assert.ok((await engine.routes(5000)).body.routes.every((route) => route.api_style === "cli"), "codex_cli provides no llm_style cli");
   }));
 
@@ -84,33 +99,31 @@ test("CodexCli.ItsTableIsItsOwnModelsOn", () =>
 test("CodexCli.ItsAccountOffersLoginAndNeitherInstallNorRefresh", () =>
   withCodex({}, async ({ engine }) => {
     const status = (await engine.ask("account", "status", {})).body;
-    assert.equal(status.login, true, "the account offers no login");
-    assert.equal(status.install, false, "the account offers an install, which Codex has no command for");
+    // The login and the update are the targets the manifest registers, and the section draws a button for each; Codex registers no install.
+    assert.ok(manifest().targets.login, "the account offers no login");
+    assert.ok(!manifest().targets.install, "the account offers an install, which Codex has no command for");
     assert.equal(status.refresh, false, "the account offers a refresh, which Codex has no model-list command for");
     assert.equal(status.display_name, NAME_KEY);
-    assert.equal(status.notice[0].key, NOTICE_KEY);
+    assert.equal(await sectionNoticeKey(engine), NOTICE_KEY, "the section shows no notice of the plugin's");
     assert.equal(status.recorded_version, "0.170.0", "the account does not say the version its facts were recorded on");
     assert.equal(packWords(NAME_KEY).find(([lang]) => lang === "en")[1], "Codex");
     for (const [lang, text] of packWords(NAME_KEY)) assert.ok(typeof text === "string" && text.length > 0, `${lang} pack holds no display name`);
-    const question = (await engine.ask("account", "install_argv", {})).body;
-    assert.ok(!(question.argv?.length > 0), "the plugin gave an install command");
-    assert.ok(!question.install_id, "the plugin gave an install id");
   }));
 
 // A login opens a console on the CLI's own program with the facts' login arguments, and ends when its window closes. The console runs in the user's
 // own environment, so the login lands in the user's own Codex home.
 test("CodexCli.LoginOpensTheCliOwnConsoleWithItsArgs", () =>
   withCodex({}, async (rig) => {
-    const status = (await rig.engine.ask("account", "status", {})).body;
-    assert.equal(status.login, true, "the account offers no login");
-    const login = rig.engine.ask("account", "login", { login_id: await rig.engine.mintLogin(), program: "" });
+    // The Login button is a press on the target the manifest registered; the section is pushed with the first status answer.
+    await rig.engine.ask("account", "status", {});
+    assert.ok(manifest().targets.login, "the account offers no login");
+    await rig.engine.press("login", "login");
     await rig.awaitOpened(1);
     assert.equal(rig.consoles.opened.length, 1);
     assert.equal(rig.consoles.opened[0].program, "/ram/bin/codex", "the login did not open the CLI's own program");
     assert.deepEqual(rig.consoles.opened[0].args, ["login"]);
     rig.closeWindow();
-    const outcome = (await login).body;
-    assert.equal(outcome.code, "login_opened", outcome.detail);
+    await rig.engine.awaitRoutesChanged(1);
   }));
 
 // The CLI runs on a home folder of the session's own, and that home carries the user's own login: its auth file is a link to the one in the user's
@@ -146,8 +159,7 @@ test("CodexCli.WithNoLoginOfTheUsersTheRunStartsAndLoginIsOffered", () =>
     await rig.started();
     assert.deepEqual((await rig.engine.folderLinks()).links, {});
     assert.equal(await rig.written("/.bvn/codex_home/auth.json"), undefined, "an auth file was made up for the run's home");
-    const status = (await rig.engine.ask("account", "status", {})).body;
-    assert.equal(status.login, true, "the account offers no login to a user who has none");
+    assert.ok(manifest().targets.login, "the account offers no login to a user who has none");
   }));
 
 // The program is found in the search folders the manifest's process grant names for this platform, and the process starts from there: Codex's own

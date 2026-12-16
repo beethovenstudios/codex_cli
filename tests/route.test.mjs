@@ -11,6 +11,21 @@ import { join } from "node:path";
 import { Script, opening, openCall, rateLimits, requestLine, startProcess } from "./codex.mjs";
 import { ID, awaitWritten, captureTexts, message, pluginDir, pluginFacts, pluginText, withCodex } from "./rig.mjs";
 
+/** The key of the notice the plugin's section shows: the section is pushed with the first status answer, and the notice is its Note `notice`. */
+async function sectionNoticeKey(engine) {
+  const frame = await engine.section();
+  const found = [];
+  const walk = (node) => {
+    if (node && typeof node === "object") {
+      if (node.id === "notice") found.push(node.words?.key);
+      for (const child of node.children ?? []) walk(child);
+    }
+  };
+  walk(frame?.tree ?? frame);
+  return found[0];
+}
+
+
 const MODEL = "gpt-5.5";
 const BASE_INSTRUCTIONS = "You are a coding agent.";
 const B = String.fromCharCode(92);
@@ -115,7 +130,8 @@ test("CodexCli.ItsFactsDeclareTheirNotice", () =>
     for (const [lang, text] of packs) assert.equal(typeof text, "string", `${lang} pack holds no notice`);
     const english = packs.find(([lang]) => lang === "en")[1];
     for (const part of ["sqlite", "10 MB", "removed with the session", "model's server"]) assert.ok(english.includes(part), english);
-    assert.equal((await engine.ask("account", "status", {})).body.notice[0].key, key, "the panel is not given the plugin's notice key");
+    await engine.ask("account", "status", {});
+    assert.equal(await sectionNoticeKey(engine), key, "the section is not given the plugin's notice key");
   }));
 
 /** The switches the notice promises are in the arguments of the start of a mode. */

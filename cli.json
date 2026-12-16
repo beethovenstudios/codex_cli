@@ -90,6 +90,7 @@
   },
   "notice": true,
   "note": "Every run gets a home of its own inside the session's folder, so nothing of your own Codex home (its hooks, servers or instruction files) reaches a run but your login: the run's auth.json is a hard link to the one in your Codex home, so a run signs in as you, and a refresh of the login reaches your own file. Log in with Login (codex login) if you have not. A run whose session folder is on another drive than your home gets no link and asks for its own login; a route may also bring its own server and key.",
+  "login_file": "login",
   "sources": {
     "version_args": "the version command prints the version on its own line: the recorded line is tests/fixtures/cli_plugins/codex_cli/version.txt",
     "recorded_version": "the version of the program after the update recorded on 2026-11-19 (it was 0.146.0 before): the protocol facts below were recorded on older versions, so a live run on each route is the check that they still hold",
@@ -98,6 +99,7 @@
     "plans": "the gpt-* models are covered by a ChatGPT plan; codex-auto-review is the CLI's own reviewer and needs none",
     "binary": "codex --version -> codex-cli 0.146.0",
     "search_dirs": "the first Windows folder is where Codex's own installer put codex.exe on the user's machine (seen there, 2026-10-30); the npm folder is where npm puts a global install and is unconfirmed; the POSIX folder is unconfirmed",
+    "login_file": "the link of plugin.json's folder grant that names the CLI's login file (~/.codex/auth.json, moved by CODEX_HOME): the file `codex login` writes, from the CLI's documents as login_args is, and not yet recorded; no status command is named, so while the file is absent the account reads logged out and a present file proves nothing (the recorded `codex login status` prints Not logged in and exits 1 on an empty home, but no logged-in answer is recorded)",
     "login_args": "codex login, the CLI's own command, run in a console in the user's own environment, so the login lands in the user's own Codex home (~/.codex/auth.json, or the folder CODEX_HOME names when the user set it, from the CLI's documents); not run in a recording. A run's home links that file (plugin.json's folder grant names it)",
     "status_args": "none: no answer of a logged-in status is recorded. codex login status on an empty home prints Not logged in on stderr and exits 1 (recorded)",
     "list_models_args": "none: the models come from the table below and from the route list entries that name this plugin with a server address of their own, not from a command of the CLI",
