@@ -197,19 +197,32 @@ test("CodexCli.TheStateStaysFlatOverManyCalls", () =>
 // The hook runs the command file of the session whose path holds no space, as every CLI that runs its hooks through the command shell does: a line
 // that holds a quoted path loses its quotes there when the install folder holds a space. The configuration names only the file's path, whole, and the
 // file holds the relay's line; each hook is trusted by the recipe's hash of what the configuration names.
+test("CodexCli.OnAPosixSystemTheHookAndItsHomeAreThatSystems", () =>
+  withCodex({ host: "linux" }, async (rig) => {
+    await rig.started();
+    const dir = await rig.sessionDir(0);
+    const script = await rig.written("/bvn_hook.sh");
+    assert.ok(script, "the start wrote no script");
+    assert.match(script, /^'.*bvn_relay.*' 'hook' '--conf' '.*bvn_relay\.json'\ncode=\$\?\ncase \$code in 0\|2\) exit \$code ;; esac\n.*exit 2\n$/s, script);
+    const config = await rig.config(0);
+    assert.equal(hookCommand(config), `sh '${dir}/bvn_hook.sh'`);
+    assert.ok(!config.includes("bvn_hook.cmd") && !config.includes("\\config.toml"), `a Windows path in the config\n${config}`);
+    assert.ok(config.includes(`${dir}/.bvn/codex_home/config.toml:pre_tool_use:0:0`), `the trust is not keyed by the config's path\n${config}`);
+  }));
+
 test("CodexCli.TheHookRunsACommandFileOfTheSession", () =>
   withCodex({}, async (rig) => {
     await rig.started();
     const dir = await rig.sessionDir(0);
     const file = await rig.written("/bvn_hook.cmd");
     assert.ok(file, "the start wrote no command file");
-    assert.ok(file.startsWith("@") && file.endsWith("\r\n"), JSON.stringify(file));
+    assert.ok(file.startsWith("@(call)\r\n@") && file.endsWith("@exit /b 2\r\n"), JSON.stringify(file));
     assert.ok(file.includes("bvn_relay") && file.includes(`${dir}/bvn_relay.json`.replaceAll("/", B)) || file.includes(`${dir}/bvn_relay.json`), file);
     const config = await rig.config(0);
     const command = hookCommand(config);
     const path = backslashed(`${dir}/bvn_hook.cmd`);
     assert.ok(command === path || command === `"${path}"`, command);
-    assert.ok(!config.includes(file.slice(1).trim()), `the line runs from the command file\n${config}`);
+    assert.ok(!config.includes(file.split("\r\n")[1].slice(1)), `the line runs from the command file\n${config}`);
     for (const group of givenGroups()) assert.ok(config.includes(`trusted_hash = "${recipeHash(group.snake, group.matcher, command, 0)}"`), `${group.snake}\n${config}`);
     assert.ok(pluginFacts().modes.server);
   }));
