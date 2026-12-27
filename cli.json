@@ -23,7 +23,7 @@
     { "id": "codex-auto-review", "on": false }
   ],
   "route_address": { "api_style": "responses", "path": "" },
-  "effort": { "word": "model_reasoning_effort", "values": ["low", "medium", "high", "xhigh", "max", "ultra"],
+  "effort": { "words": { "low": "low", "medium": "medium", "high": "high", "extra high": "xhigh" }, "word": "model_reasoning_effort", "values": ["low", "medium", "high", "xhigh", "max", "ultra"],
               "note": "The levels a model supports are its own; the GPT-5.5 family stops at xhigh." },
   "env": {
     "unset": ["CODEX_API_KEY", "CODEX_ACCESS_TOKEN", "OPENAI_API_KEY"],

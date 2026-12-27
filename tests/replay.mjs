@@ -19,7 +19,7 @@ const COORDINATOR_SETUP = 'const relay = { mcp: ["/replay/relay", "mcp"], hook: 
 
 /** One recording: file, seed, setup, feed ("line", "message" or "hook"), the companion stream of a hook recording and how many of its messages are read first. */
 export const RECORDINGS = [
-  { file: "mcp_hooks.ndjson", seed: {}, setup: COORDINATOR_SETUP, feed: "hook", companion: "mcp.ndjson", after: 1, reads_facts: false },
+  { file: "mcp_hooks.ndjson", seed: {}, setup: COORDINATOR_SETUP, feed: "hook", companion: "mcp.ndjson", after: 1 },
   { file: "mcp.ndjson", seed: {}, setup: COORDINATOR_SETUP, feed: "message" },
 ];
 
@@ -100,7 +100,8 @@ export async function replay(engine, recording) {
   const logged = [];
   engine.onExit("module_op", (frame) => {
     if (frame.op === "log.write") { logged.push(frame.args ?? {}); return { ok: true, result: {}, error_token: "" }; }
-    if (recording.reads_facts && frame.op === "asset.read") return { ok: true, result: { text }, error_token: "" };
+    // The plugin's own facts, read as in Beethoven: its reader takes its refusal sentence and hook facts from them.
+    if (frame.op === "asset.read") return { ok: true, result: { text }, error_token: "" };
     return { ok: false, result: null, error_token: "unavailable" };
   });
   const answer = await engine.script(`import * as v from "./lib/vendor.js";\n${sourceOf(recording)}`);
@@ -112,6 +113,8 @@ export async function replay(engine, recording) {
 export async function loadEngine(make = caseEngine) {
   const engine = await make();
   engine.onExit("serve", (frame) => (frame.op === "open_key" ? { ok: true, stage_root: "/ram/served/k/project", working_dir: "", server_name: "bvn", served: [] } : {}));
+  const facts = readFileSync(join(pluginDir, "cli.json"), "utf8");
+  engine.onExit("module_op", (frame) => (frame.op === "asset.read" ? { ok: true, result: { text: facts }, error_token: "" } : { ok: false, result: null, error_token: "unavailable" }));
   await engine.load({ folder: pluginDir, libraries: { cli_host: engine.library("cli_host") }, files: {}, programs: { codex: "/ram/bin/codex" } });
   return engine;
 }
